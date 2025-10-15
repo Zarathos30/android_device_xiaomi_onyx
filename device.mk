@@ -416,6 +416,7 @@ PRODUCT_PACKAGES += \
     LineageSDKOverlayOnyx \
     LineageSDKOverlayOnyxCN \
     LineageSettingsOverlayOnyx \
+    NcmTetheringOverlay \
     NfcOverlayOnyx \
     SecureElementOverlayOnyx \
     SettingsOverlayOnyx \
