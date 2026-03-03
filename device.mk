@@ -406,6 +406,12 @@ PRODUCT_PACKAGES += \
     WifiOverlayOnyx \
     WifiOverlayOnyxCN
 
+# Override CertifiedPropsOverlay on MicroG builds only
+ifneq ($(TARGET_BUILD_GAPPS),true)
+PRODUCT_PACKAGES += \
+    EmptyPropsOverlay
+endif
+
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
