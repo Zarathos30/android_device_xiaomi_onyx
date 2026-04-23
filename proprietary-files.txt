@@ -3178,6 +3178,7 @@ vendor/lib64/vendor.qti.syshealthmon-V1-ndk.so
 
 # Secure element
 vendor/bin/hw/android.hardware.secure_element-service.qti
+vendor/etc/hal_uuid_map_onyx.xml
 vendor/etc/init/android.hardware.secure_element-service.qti.rc
 vendor/etc/permissions/com.android.se.xml
 vendor/etc/vintf/manifest/android.hardware.secure_element.xml
