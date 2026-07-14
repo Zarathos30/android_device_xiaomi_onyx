@@ -337,6 +337,10 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             perl -0pi -e 's|<library>\s*<name>libdolbyclstc[\s\S]*?</library>||g' "${2}"
             ;;
+        vendor/etc/seccomp_policy/qesdksec.policy)
+            [ "$2" = "" ] && return 0
+            grep -q "^lseek:" "${2}" || echo "lseek: 1" >> "${2}"
+            ;;
         vendor/etc/sensors/hals.conf)
             [ "$2" = "" ] && return 0
             sed -i '/vl53l8/d' "${2}"
