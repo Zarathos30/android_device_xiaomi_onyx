@@ -62,6 +62,9 @@ ro.vendor.dynamiccamera.ability_level=2
 ro.camerax.extensions.enabled=false
 ro.camera.disableJpegR=true
 ro.camera.disableHeicUltraHDR=true
+debug.config.video.p3.encode.support=true
+ro.product.camera.livephoto.support=3
+ro.vendor.camera.interpolation.mialgo.support=true
 
 # CIT
 persist.vendor.debug.collision.dfx=true
