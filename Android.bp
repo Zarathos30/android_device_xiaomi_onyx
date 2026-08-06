@@ -1,6 +1,7 @@
 soong_namespace {
     imports: [
         "hardware/xiaomi",
+        "vendor/qcom/opensource/commonsys-intf/display",
         "vendor/xiaomi/onyx"
     ],
 }
