@@ -424,6 +424,11 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             replace_needed "${2}" "android.media.audio.common.types-V2-ndk.so" "android.media.audio.common.types-V3-ndk.so"
             ;;
+        vendor/lib64/libproj_qmot_tracker.so | \
+            vendor/lib64/libproj_sot.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --add-needed "libc++_shared.so" "${2}"
+            ;;
         vendor/lib64/vendor.libdpmframework.so)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --add-needed "libhidlbase_shim.so" "${2}"
