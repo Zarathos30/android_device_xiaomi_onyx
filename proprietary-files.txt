@@ -2703,6 +2703,9 @@ odm/lib64/libmlipay.so
 vendor/lib64/libesesbprovision.so
 vendor/lib64/vendor.xiaomi.hardware.mlipay-V1-ndk.so
 
+# Memory
+vendor/lib64/vendor.qti.memory.pasrmanager-V1-ndk.so
+
 # NFC
 odm/etc/libnfc-nci.conf:vendor/etc/libnfc-nci.conf
 odm/etc/libnfc-nxp.conf:vendor/etc/libnfc-nxp.conf
