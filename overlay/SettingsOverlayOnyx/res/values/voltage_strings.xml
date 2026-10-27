@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-     SPDX-FileCopyrightText: VoltageOS
-     SPDX-License-Identifier: Apache-2.0
--->
-<resources>
-    <string name="voltage_maintainer" translatable="false">zenin1504</string>
-</resources>

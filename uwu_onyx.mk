@@ -7,13 +7,21 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# Inherit some common Voltage stuff.
-$(call inherit-product, vendor/voltage/config/common_full_phone.mk)
+# uwuAOSP configuration
+UWU_DEVICE_TYPE := phone
+UWU_SUPPORTS_TELEPHONY := true
+UWU_MAINTAINER := Zarathos30
+UWU_BUILDTYPE := RELEASE
+TARGET_SCREEN_WIDTH := 1080
+PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
+
+# Inherit some common uwuAOSP stuff.
+$(call inherit-product, vendor/uwu/config/common.mk)
 
 # Inherit from onyx device
 $(call inherit-product, device/xiaomi/onyx/device.mk)
 
-PRODUCT_NAME := voltage_onyx
+PRODUCT_NAME := uwu_onyx
 PRODUCT_DEVICE := onyx
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := REDMI
@@ -27,9 +35,3 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=Redmi/onyx/onyx:17/CP2A.260605.016/OS4.0.4.0.XOLCNXM:user/release-keys \
     DeviceName=$(PRODUCT_SYSTEM_DEVICE) \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME)
-
-PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
-
-# Flags
-EXTRA_UDFPS_ANIMATIONS := true
-TARGET_FACE_UNLOCK_SUPPORTED := true
