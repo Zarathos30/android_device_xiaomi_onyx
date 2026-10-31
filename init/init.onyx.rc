@@ -253,3 +253,6 @@ service vendor.audio-hal-aidl /vendor/bin/hw/audiohalservice.qti
     writepid /dev/cpuset/foreground/tasks /dev/stune/foreground/tasks
     socket audio_us_socket_0 seqpacket 0666 system system
     onrestart restart audioserver
+
+on shutdown
+    write /sys/class/xm_power/charger/charger_partition/charger_partition_poweroffmode 1
