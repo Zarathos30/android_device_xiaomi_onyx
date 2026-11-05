@@ -130,6 +130,8 @@ on post-fs-data
     mkdir /mnt/vendor/persist/fingerprint/meta 0770 system system
     mkdir /mnt/vendor/persist/fingerprint/jiiov 0770 system system
 
+    mkdir /data/vendor/bsplog 0775 system system
+
     # Display feature sysfs node
     chown system system /sys/class/mi_display/disp-DSI-0/disp_param
     chmod 0664 /sys/class/mi_display/disp-DSI-0/disp_param
