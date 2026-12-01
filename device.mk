@@ -144,6 +144,16 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@4.0-impl-qti-display \
     init.qti.display_boot.rc \
     init.qti.display_boot.sh \
+    libdisplayconfig.qti \
+    libgpu_tonemapper \
+    libgralloc.qti \
+    libgralloccore \
+    libgrallocutils \
+    libhistogram \
+    libmapperutils \
+    libqdMetaData \
+    libqdutils \
+    libqservice \
     vendor.qti.hardware.display.allocator-service \
     vendor.qti.hardware.display.demura-service \
     vendor.qti.hardware.display.snapalloc-impl
