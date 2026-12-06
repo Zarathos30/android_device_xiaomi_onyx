@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zenin1504 <me.zenin1504.dev@gmail.com>
+Date: Sun, 6 Dec 2026 06:27:08 +0100
+Subject: [PATCH 5/8] Stop setting NAL length-prefixed encoder output
+
+Always skip the feature-nal-length-bitstream / nal-length-in-bytes
+encoder parameters.
+
+Change-Id: I6f93a9ae1dcdc562141b98b9eed5346c9aa31551
+---
+ smali/Ea/g.smali | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/smali/Ea/g.smali b/smali/Ea/g.smali
+index a2fba2088..28688cf80 100644
+--- a/smali/Ea/g.smali
++++ b/smali/Ea/g.smali
+@@ -741,7 +741,7 @@
+ 
+     iget-boolean v5, v4, LEa/p;->y:Z
+ 
+-    if-eqz v5, :cond_15
++    goto :cond_15
+ 
+     iget v5, v4, LEa/p;->l:I
+ 
