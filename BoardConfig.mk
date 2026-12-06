@@ -82,13 +82,15 @@ BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_RAMDISK_USE_LZ4 := true
 TARGET_NEEDS_DTBOIMAGE := true
 
-TARGET_KERNEL_SOURCE := $(DEVICE_PATH)/prebuilt/headers_stub
+KERNEL_PREBUILT_DIR := device/xiaomi/onyx-kernel
+
+TARGET_KERNEL_SOURCE := $(KERNEL_PREBUILT_DIR)/headers_stub
 TARGET_KERNEL_CONFIG := gki_defconfig
 TARGET_FORCE_PREBUILT_KERNEL := true
-TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image
-TARGET_PREBUILT_KERNEL_HEADERS := $(DEVICE_PATH)/prebuilt/kernel_headers.tar.gz
-BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt/dtb
-BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
+TARGET_PREBUILT_KERNEL := $(KERNEL_PREBUILT_DIR)/Image
+TARGET_PREBUILT_KERNEL_HEADERS := $(KERNEL_PREBUILT_DIR)/kernel_headers.tar.gz
+BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PREBUILT_DIR)/dtb
+BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PREBUILT_DIR)/dtbo.img
 
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 4096
@@ -117,16 +119,16 @@ BOARD_BOOTCONFIG := \
     androidboot.vendor.qspa=true
 
 # Kernel modules
-first_stage_modules := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(DEVICE_PATH)/prebuilt/modules.list.msm.sun $(DEVICE_PATH)/modules/modules.list.first_stage))
+first_stage_modules := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(KERNEL_PREBUILT_DIR)/modules.list.msm.sun $(DEVICE_PATH)/modules/modules.list.first_stage))
 second_stage_modules := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.list.second_stage))
 vendor_dlkm_modules := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.list.vendor_dlkm))
 
-bzl-modules = $(shell sed -n '$(foreach b,$(1),/^$(b)/,/^]/p;)' $(DEVICE_PATH)/prebuilt/modules.bzl | sed -n 's,^[[:space:]]*".*/\([^"]*\)".*,\1,p')
+bzl-modules = $(shell sed -n '$(foreach b,$(1),/^$(b)/,/^]/p;)' $(KERNEL_PREBUILT_DIR)/modules.bzl | sed -n 's,^[[:space:]]*".*/\([^"]*\)".*,\1,p')
 gki_modules := $(strip $(call bzl-modules,_COMMON_GKI _ARM64_GKI))
 kunit_modules := $(strip $(call bzl-modules,_KUNIT_FRAMEWORK _KUNIT_COMMON _KUNIT_CLK))
 
-module-path = $(DEVICE_PATH)/prebuilt/modules/$(patsubst %.ko,%,$(1)).ko
-kernel_modules := $(wildcard $(DEVICE_PATH)/prebuilt/modules/*.ko)
+module-path = $(KERNEL_PREBUILT_DIR)/modules/$(patsubst %.ko,%,$(1)).ko
+kernel_modules := $(wildcard $(KERNEL_PREBUILT_DIR)/modules/*.ko)
 system_kernel_modules := $(foreach m,$(gki_modules) $(kunit_modules),$(call module-path,$(m)))
 vendor_kernel_modules := $(filter-out $(system_kernel_modules),$(kernel_modules))
 vendor_ramdisk_kernel_modules := $(foreach m,$(first_stage_modules) $(second_stage_modules),$(call module-path,$(m)))
@@ -134,7 +136,7 @@ vendor_ramdisk_kernel_modules := $(foreach m,$(first_stage_modules) $(second_sta
 BOARD_SYSTEM_KERNEL_MODULES := $(system_kernel_modules)
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(gki_modules)
 BOARD_VENDOR_KERNEL_MODULES := $(vendor_kernel_modules)
-BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/prebuilt/modules.vendor_blocklist.msm.sun
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(KERNEL_PREBUILT_DIR)/modules.vendor_blocklist.msm.sun
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(second_stage_modules) $(vendor_dlkm_modules)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(vendor_ramdisk_kernel_modules)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
