@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "OpenDeltaOverlayOnyxMicrog",
+    product_specific: true,
+}

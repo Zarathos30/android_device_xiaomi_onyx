@@ -397,8 +397,6 @@ PRODUCT_PACKAGES += \
     ApertureOverlayOnyx \
     CarrierConfigOverlayOnyx \
     DeviceAsWebcamResTarget \
-    SystemUIOverlayOnyx \
-    TelephonyOverlayOnyx \
     FrameworkOverlayOnyx \
     FrameworkOverlayOnyxCN \
     FrameworkOverlayOnyxGL \
@@ -407,17 +405,22 @@ PRODUCT_PACKAGES += \
     LineageSettingsOverlayOnyx \
     NfcOverlayOnyx \
     OpenDeltaOverlayOnyx \
+    SecureElementOverlayOnyx \
     SettingsOverlayOnyx \
     SettingsProviderOverlayOnyx \
     SettingsProviderOverlayOnyxCN \
-    SecureElementOverlayOnyx \
+    SystemUIOverlayOnyx \
+    TelephonyOverlayOnyx \
     WifiOverlayOnyx \
     WifiOverlayOnyxCN
 
-# Override CertifiedPropsOverlay on MicroG builds only
-ifneq ($(TARGET_BUILD_GAPPS),true)
+ifeq ($(TARGET_BUILD_GAPPS),true)
 PRODUCT_PACKAGES += \
-    EmptyPropsOverlay
+    OpenDeltaOverlayOnyxGapps
+else
+PRODUCT_PACKAGES += \
+    EmptyPropsOverlay \
+    OpenDeltaOverlayOnyxMicrog
 endif
 
 # Partitions
