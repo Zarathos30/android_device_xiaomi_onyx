@@ -1,0 +1,66 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zenin1504 <me.zenin1504.dev@gmail.com>
+Date: Sun, 6 Dec 2026 06:26:45 +0100
+Subject: [PATCH 3/8] Load obfuscated resources sanely
+
+When a drawable's obfuscated asset path does not exist, fall back to
+ResourcesCompat.getDrawable() instead of crashing.
+
+Change-Id: I15c9718fc519398e4daff82485460e0e24c251c0
+---
+ smali_classes3/F7/a.smali | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/smali_classes3/F7/a.smali b/smali_classes3/F7/a.smali
+index 5f3049d25..8003d4902 100644
+--- a/smali_classes3/F7/a.smali
++++ b/smali_classes3/F7/a.smali
+@@ -168,7 +168,7 @@
+ .end method
+ 
+ .method public static c(Landroid/content/res/Resources;ILjava/lang/Integer;)Landroid/graphics/drawable/Drawable;
+-    .locals 5
++    .locals 6
+     .param p1    # I
+         .annotation build Landroidx/annotation/IdRes;
+         .end annotation
+@@ -234,6 +234,8 @@
+     move p2, v2
+ 
+     :goto_0
++    move v5, p1
++
+     const/4 v3, 0x1
+ 
+     invoke-virtual {p0, p1, p2, v0, v3}, Landroid/content/res/Resources;->getValueForDensity(IILandroid/util/TypedValue;Z)V
+@@ -254,9 +256,12 @@
+ 
+     move-result-object p2
+ 
++    :try_start_9
+     invoke-virtual {p2, p1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+ 
+     move-result-object p2
++    :try_end_9
++    .catch Ljava/io/FileNotFoundException; {:try_start_9 .. :try_end_9} :catch_9
+ 
+     :try_start_0
+     const-string v3, "`is`"
+@@ -315,6 +320,17 @@
+ 
+     goto :goto_3
+ 
++    :catch_9
++    move-exception p2
++
++    const/4 p2, 0x0
++
++    invoke-static {p0, v5, p2}, Landroidx/core/content/res/ResourcesCompat;->getDrawable(Landroid/content/res/Resources;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;
++
++    move-result-object p0
++
++    return-object p0
++
+     :goto_2
+     :try_start_3
+     throw p0

@@ -143,6 +143,10 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODU
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(first_stage_modules)
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(first_stage_modules) $(second_stage_modules)
 
+# MiuiCamera
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/miuicamera/system.prop
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/miuicamera/sepolicy
+
 # Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
 BOARD_DTBOIMG_PARTITION_SIZE := 25165824
@@ -261,6 +265,3 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Vendor
 include vendor/xiaomi/onyx/BoardConfigVendor.mk
-
-# Vendor MiuiCamera
--include device/xiaomi/onyx-miuicamera/BoardConfig.mk
