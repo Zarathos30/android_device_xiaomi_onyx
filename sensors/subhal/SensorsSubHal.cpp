@@ -27,14 +27,27 @@ SensorsSubHal::SensorsSubHal()
     : lib_handle_(dlopen(kLibName, RTLD_NOW), [](void* p) {
           if (p) dlclose(p);
       }) {
+    // Fail softly: the multihal skips this sub HAL and keeps the other ones running.
     if (!lib_handle_) {
-        LOG(FATAL) << __func__ << ": dlopen " << kLibName << " failed, exiting";
+        LOG(ERROR) << __func__ << ": dlopen " << kLibName << " failed: " << dlerror();
+        return;
     }
 
     auto get_sub_hal = reinterpret_cast<ISensorsSubHal* (*)(uint32_t*)>(
             dlsym(lib_handle_.get(), "sensorsHalGetSubHal_2_1"));
-    uint32_t version;
-    impl_ = get_sub_hal(&version);
+    if (!get_sub_hal) {
+        LOG(ERROR) << __func__ << ": no sensorsHalGetSubHal_2_1 in " << kLibName;
+        return;
+    }
+
+    uint32_t version = 0;
+    auto impl = get_sub_hal(&version);
+    if (!impl || version != SUB_HAL_2_1_VERSION) {
+        LOG(ERROR) << __func__ << ": " << kLibName << " sub HAL version " << version
+                   << " is not " << SUB_HAL_2_1_VERSION;
+        return;
+    }
+    impl_ = impl;
 }
 
 Return<Result> SensorsSubHal::setOperationMode(OperationMode mode) {
@@ -123,6 +136,6 @@ ScopedWakelock SensorsSubHal::createScopedWakelock(bool lock) {
 ISensorsSubHal* sensorsHalGetSubHal_2_1(uint32_t* version) {
     static ::android::hardware::sensors::V2_1::subhal::implementation::qsh_wrapper::SensorsSubHal
             sub_hal;
-    *version = SUB_HAL_2_1_VERSION;
+    *version = sub_hal.IsLoaded() ? SUB_HAL_2_1_VERSION : 0;
     return &sub_hal;
 }

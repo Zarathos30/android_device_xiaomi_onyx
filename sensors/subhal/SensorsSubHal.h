@@ -27,6 +27,8 @@ class SensorsSubHal : public ISensorsSubHal, public IHalProxyCallback {
   public:
     SensorsSubHal();
 
+    bool IsLoaded() const { return impl_ != nullptr; }
+
     // ISensors
     Return<Result> setOperationMode(OperationMode mode) override;
     Return<Result> activate(int32_t sensor_handle, bool enabled) override;
@@ -58,7 +60,7 @@ class SensorsSubHal : public ISensorsSubHal, public IHalProxyCallback {
 
   private:
     std::unique_ptr<void, std::function<void(void*)>> lib_handle_;
-    V2_1::implementation::ISensorsSubHal* impl_;
+    V2_1::implementation::ISensorsSubHal* impl_ = nullptr;
     sp<IHalProxyCallback> hal_proxy_callback_;
 };
 
