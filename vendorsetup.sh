@@ -17,5 +17,5 @@ git clone https://zenin.crwnd.dev/xiaomi-sm8735-dev/keys -b master vendor/yaap/s
 # YAAP vendor
 cd vendor/yaap
 git fetch https://github.com/sm8735-dev/vendor_yaap sixteen
-git cherry-pick 2a41fb363dc64d419875a3757b59b8b68d776128
+git cherry-pick 2a41fb363dc64d419875a3757b59b8b68d776128 9e5789cbad572f72d2cc7db079dd785aaf2fbad9
 croot
