@@ -419,9 +419,18 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             sig_replace "${2}" "a1 00 80 52 22" "a1 00 80 52 02"
             ;;
-        vendor/lib64/libqti-perfd.so)
+        vendor/lib64/libqti-perfd.so | \
+            vendor/lib64/libwfddisplayconfig_vendor.so)
             [ "$2" = "" ] && return 0
             replace_needed "${2}" "vendor.qti.hardware.display.config-V5-ndk.so" "vendor.qti.hardware.display.config-V12-ndk.so"
+            ;;
+        system_ext/lib64/libwfdservice.so)
+            [ "$2" = "" ] && return 0
+            replace_needed "${2}" "android.media.audio.common.types-V4-cpp.so" "android.media.audio.common.types-V5-cpp.so"
+            ;;
+        vendor/lib64/libwfdmmsrc_proprietary.so)
+            [ "$2" = "" ] && return 0
+            replace_needed "${2}" "android.media.audio.common.types-V2-ndk.so" "android.media.audio.common.types-V3-ndk.so"
             ;;
         vendor/lib64/libultrahdr_prebuilt.so)
             [ "$2" = "" ] && return 0
