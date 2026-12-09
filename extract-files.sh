@@ -428,10 +428,6 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             replace_needed "${2}" "android.media.audio.common.types-V4-cpp.so" "android.media.audio.common.types-V5-cpp.so"
             ;;
-        vendor/lib64/libwfdmmsrc_proprietary.so)
-            [ "$2" = "" ] && return 0
-            replace_needed "${2}" "android.media.audio.common.types-V2-ndk.so" "android.media.audio.common.types-V3-ndk.so"
-            ;;
         vendor/lib64/libultrahdr_prebuilt.so)
             [ "$2" = "" ] && return 0
             replace_needed "${2}" "libjpegdecoder.so" "libjpegdecoder_prebuilt.so"
