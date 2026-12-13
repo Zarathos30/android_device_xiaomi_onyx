@@ -392,8 +392,6 @@ PRODUCT_PACKAGES += \
     ApertureOverlayOnyx \
     CarrierConfigOverlayOnyx \
     DeviceAsWebcamResTarget \
-    SystemUIOverlayOnyx \
-    TelephonyOverlayOnyx \
     FrameworkOverlayOnyx \
     FrameworkOverlayOnyxCN \
     FrameworkOverlayOnyxGL \
@@ -401,10 +399,12 @@ PRODUCT_PACKAGES += \
     LineageSDKOverlayOnyxCN \
     LineageSettingsOverlayOnyx \
     NfcOverlayOnyx \
+    SecureElementOverlayOnyx \
     SettingsOverlayOnyx \
     SettingsProviderOverlayOnyx \
     SettingsProviderOverlayOnyxCN \
-    SecureElementOverlayOnyx \
+    SystemUIOverlayOnyx \
+    TelephonyOverlayOnyx \
     WifiOverlayOnyx \
     WifiOverlayOnyxCN
 
