@@ -368,6 +368,12 @@ function blob_fixup() {
             vendor/lib64/soundfx/libswspatializeraidl.so)
             [ "$2" = "" ] && return 0
             replace_needed "${2}" "libaudio_aidl_conversion_common_ndk.so" "libaudio_aidl_conversion_common_ndk_prebuilt.so"
+            replace_needed "${2}" "android.media.audio.common.types-V6-ndk.so" "android.media.audio.common.types-V6-ndk_prebuilt.so"
+            ;;
+        vendor/lib64/hw/android.hardware.bluetooth.audio_sw.so | \
+            vendor/lib64/libaudio_aidl_conversion_common_ndk_prebuilt.so)
+            [ "$2" = "" ] && return 0
+            replace_needed "${2}" "android.media.audio.common.types-V6-ndk.so" "android.media.audio.common.types-V6-ndk_prebuilt.so"
             ;;
         vendor/lib64/hw/libaudioeffecthal.qti.so)
             [ "$2" = "" ] && return 0
