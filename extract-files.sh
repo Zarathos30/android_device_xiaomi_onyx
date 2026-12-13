@@ -333,10 +333,6 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             sed -i 's|for kernel_ver_dir in ${system_dlkm_dir}/\*;|for kernel_ver_dir in ${system_dlkm_dir} ${system_dlkm_dir}/*;|g' "${2}"
             ;;
-        vendor/etc/clstc_config_library.xml)
-            [ "$2" = "" ] && return 0
-            perl -0pi -e 's|<library>\s*<name>libdolbyclstc[\s\S]*?</library>||g' "${2}"
-            ;;
         vendor/etc/seccomp_policy/qesdksec.policy)
             [ "$2" = "" ] && return 0
             grep -q "^lseek:" "${2}" || echo "lseek: 1" >> "${2}"
