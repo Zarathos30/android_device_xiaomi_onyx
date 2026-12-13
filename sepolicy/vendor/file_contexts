@@ -72,6 +72,9 @@
 /vendor/bin/hw/vendor\.dolby\.dms\.service u:object_r:hal_aidl_dms_default_exec:s0
 /vendor/bin/hw/vendor\.dolby\.media\.c2-default-service-dax u:object_r:mediacodec_exec:s0
 
+# Media
+/vendor/bin/hw/android\.hardware\.media\.c2-mi-service u:object_r:mediacodec_exec:s0
+
 # Fingerprint
 /data/vendor/fpc(/.*)? u:object_r:fingerprint_vendor_data_file:s0
 /data/vendor/fpdata(/.*)? u:object_r:fingerprint_vendor_data_file:s0
