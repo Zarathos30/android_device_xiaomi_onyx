@@ -333,6 +333,10 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             sed -i 's|for kernel_ver_dir in ${system_dlkm_dir}/\*;|for kernel_ver_dir in ${system_dlkm_dir} ${system_dlkm_dir}/*;|g' "${2}"
             ;;
+        vendor/etc/media_codecs_tuna_v0.xml)
+            [ "$2" = "" ] && return 0
+            sed -i -E '/media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio)/d' "${2}"
+            ;;
         vendor/etc/seccomp_policy/qesdksec.policy)
             [ "$2" = "" ] && return 0
             grep -q "^lseek:" "${2}" || echo "lseek: 1" >> "${2}"
@@ -355,18 +359,15 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             replace_needed "${2}" "android.hardware.graphics.allocator-V1-ndk.so" "android.hardware.graphics.allocator-V2-ndk.so"
             ;;
-        vendor/lib64/hw/android.hardware.bluetooth.audio_sw.so | \
-            vendor/lib64/libaudio_aidl_conversion_common_ndk_prebuilt.so)
-            [ "$2" = "" ] && return 0
-            replace_needed "${2}" "android.media.audio.common.types-V6-ndk.so" "android.media.audio.common.types-V3-ndk.so"
-            ;;
-        vendor/lib64/soundfx/libdlbvolaidl.so | \
+        vendor/lib64/libswspatializeraidl_ext.so | \
+            vendor/lib64/soundfx/libdlbvolaidl.so | \
             vendor/lib64/soundfx/libhwdapaidl.so | \
+            vendor/lib64/soundfx/libmiwndnsprocessingaidl.so | \
+            vendor/lib64/soundfx/libspatializeraidl.so | \
             vendor/lib64/soundfx/libswgamedapaidl.so | \
             vendor/lib64/soundfx/libswspatializeraidl.so)
             [ "$2" = "" ] && return 0
             replace_needed "${2}" "libaudio_aidl_conversion_common_ndk.so" "libaudio_aidl_conversion_common_ndk_prebuilt.so"
-            replace_needed "${2}" "android.media.audio.common.types-V6-ndk.so" "android.media.audio.common.types-V3-ndk.so"
             ;;
         vendor/lib64/hw/libaudioeffecthal.qti.so)
             [ "$2" = "" ] && return 0
