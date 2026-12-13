@@ -213,7 +213,7 @@ SYSTEMUI_OPTIMIZE_JAVA := true
 
 # Dolby
 PRODUCT_PACKAGES += \
-    XiaomiDolby
+    DolbyAtmos
 
 # Fastbootd
 PRODUCT_PACKAGES += \
