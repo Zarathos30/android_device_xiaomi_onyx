@@ -360,6 +360,14 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             replace_needed "${2}" "android.media.audio.common.types-V6-ndk.so" "android.media.audio.common.types-V3-ndk.so"
             ;;
+        vendor/lib64/soundfx/libdlbvolaidl.so | \
+            vendor/lib64/soundfx/libhwdapaidl.so | \
+            vendor/lib64/soundfx/libswgamedapaidl.so | \
+            vendor/lib64/soundfx/libswspatializeraidl.so)
+            [ "$2" = "" ] && return 0
+            replace_needed "${2}" "libaudio_aidl_conversion_common_ndk.so" "libaudio_aidl_conversion_common_ndk_prebuilt.so"
+            replace_needed "${2}" "android.media.audio.common.types-V6-ndk.so" "android.media.audio.common.types-V3-ndk.so"
+            ;;
         vendor/lib64/hw/libaudioeffecthal.qti.so)
             [ "$2" = "" ] && return 0
             replace_needed "${2}" "android.media.audio.common.types-V6-ndk.so" "android.media.audio.common.types-V3-ndk.so"
