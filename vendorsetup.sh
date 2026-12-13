@@ -10,12 +10,8 @@ git fetch https://github.com/sm8735-dev/frameworks_av sixteen
 git cherry-pick 56010073ba52d4b55683da314a3750c8e2e029fd
 croot
 
-# Signing keys
-rm -rf vendor/yaap/signing/keys
-git clone https://zenin.crwnd.dev/xiaomi-sm8735-dev/keys -b master vendor/yaap/signing/keys
-
-# YAAP vendor
-cd vendor/yaap
-git fetch https://github.com/sm8735-dev/vendor_yaap sixteen
-git cherry-pick 2a41fb363dc64d419875a3757b59b8b68d776128 9e5789cbad572f72d2cc7db079dd785aaf2fbad9
+# Voltage
+cd vendor/voltage
+git fetch https://github.com/sm8735-dev/vendor_voltage 17
+git cherry-pick 67ac8f99f0690c96d8295813feeb97c30072adad
 croot

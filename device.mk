@@ -305,7 +305,7 @@ PRODUCT_COPY_FILES += \
 
 # IR
 PRODUCT_PACKAGES += \
-    android.hardware.ir-service.onyx
+    android.hardware.ir-service.lineage
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.consumerir.xml
@@ -388,9 +388,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/com.nxp.mifare.xml
 
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-yaap
-
 PRODUCT_PACKAGES += \
     ApertureOverlayOnyx \
     CarrierConfigOverlayOnyx \
@@ -402,7 +399,6 @@ PRODUCT_PACKAGES += \
     LineageSDKOverlayOnyxCN \
     LineageSettingsOverlayOnyx \
     NfcOverlayOnyx \
-    OpenDeltaOverlayOnyx \
     SecureElementOverlayOnyx \
     SettingsOverlayOnyx \
     SettingsProviderOverlayOnyx \
@@ -411,15 +407,6 @@ PRODUCT_PACKAGES += \
     TelephonyOverlayOnyx \
     WifiOverlayOnyx \
     WifiOverlayOnyxCN
-
-ifeq ($(TARGET_BUILD_GAPPS),true)
-PRODUCT_PACKAGES += \
-    OpenDeltaOverlayOnyxGapps
-else
-PRODUCT_PACKAGES += \
-    EmptyPropsOverlay \
-    OpenDeltaOverlayOnyxMicrog
-endif
 
 # Partitions
 PRODUCT_BUILD_PVMFW_IMAGE := true
@@ -445,9 +432,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/properties/odm_CN.prop:$(TARGET_COPY_OUT_ODM)/etc/odm_CN.prop \
     $(LOCAL_PATH)/properties/odm_GL.prop:$(TARGET_COPY_OUT_ODM)/etc/odm_GL.prop \
     $(LOCAL_PATH)/properties/odm_IN.prop:$(TARGET_COPY_OUT_ODM)/etc/odm_IN.prop
-
-# Platform
-TARGET_BOARD_PLATFORM := sun
 
 # QSPA
 PRODUCT_PACKAGES += \

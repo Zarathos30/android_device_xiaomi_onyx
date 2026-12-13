@@ -1,4 +1,0 @@
-runtime_resource_overlay {
-    name: "OpenDeltaOverlayOnyxGapps",
-    product_specific: true,
-}
