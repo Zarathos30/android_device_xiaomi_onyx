@@ -82,7 +82,8 @@ struct MiChargeService : public BnMiCharge {
         *_aidl_return = "";
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus getMiChargePath(const std::string& in_path, std::string* _aidl_return) override {
+    ::ndk::ScopedAStatus getMiChargePath(const std::string& in_path,
+                                         std::string* _aidl_return) override {
         *_aidl_return = "";
         return ScopedAStatus::ok();
     }
@@ -150,7 +151,8 @@ struct MiChargeService : public BnMiCharge {
         *_aidl_return = false;
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus isFunctionSupported(const std::string& in_function, bool* _aidl_return) override {
+    ::ndk::ScopedAStatus isFunctionSupported(const std::string& in_function,
+                                             bool* _aidl_return) override {
         *_aidl_return = false;
         return ScopedAStatus::ok();
     }
@@ -170,23 +172,28 @@ struct MiChargeService : public BnMiCharge {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus setBtTransferStartState(const std::string& in_value, int32_t* _aidl_return) override {
+    ::ndk::ScopedAStatus setBtTransferStartState(const std::string& in_value,
+                                                 int32_t* _aidl_return) override {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus setCoolModeState(const std::string& in_value, int32_t* _aidl_return) override {
+    ::ndk::ScopedAStatus setCoolModeState(const std::string& in_value,
+                                          int32_t* _aidl_return) override {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus setInputSuspendState(const std::string& in_value, int32_t* _aidl_return) override {
+    ::ndk::ScopedAStatus setInputSuspendState(const std::string& in_value,
+                                              int32_t* _aidl_return) override {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus setMiChargePath(const std::string& in_path, const std::string& in_value, int32_t* _aidl_return) override {
+    ::ndk::ScopedAStatus setMiChargePath(const std::string& in_path, const std::string& in_value,
+                                         int32_t* _aidl_return) override {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus setNightChargingState(const std::string& in_value, int32_t* _aidl_return) override {
+    ::ndk::ScopedAStatus setNightChargingState(const std::string& in_value,
+                                               int32_t* _aidl_return) override {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
@@ -198,43 +205,54 @@ struct MiChargeService : public BnMiCharge {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus setSmCountReset(const std::string& in_value, int32_t* _aidl_return) override {
+    ::ndk::ScopedAStatus setSmCountReset(const std::string& in_value,
+                                         int32_t* _aidl_return) override {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus setUpdateWirelessFw(const std::string& in_value, int32_t* _aidl_return) override {
+    ::ndk::ScopedAStatus setUpdateWirelessFw(const std::string& in_value,
+                                             int32_t* _aidl_return) override {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus setWirelessChargingEnabled(bool in_enabled, int32_t* _aidl_return) override {
+    ::ndk::ScopedAStatus setWirelessChargingEnabled(bool in_enabled,
+                                                    int32_t* _aidl_return) override {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus setWlsTxSpeed(const std::string& in_value, int32_t* _aidl_return) override {
+    ::ndk::ScopedAStatus setWlsTxSpeed(const std::string& in_value,
+                                       int32_t* _aidl_return) override {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus getTypeCCommonInfo(const std::string& in_key, std::string* _aidl_return) override {
+    ::ndk::ScopedAStatus getTypeCCommonInfo(const std::string& in_key,
+                                            std::string* _aidl_return) override {
         *_aidl_return = "";
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus setTypeCCommonInfo(const std::string& in_key, const std::string& in_value, int32_t* _aidl_return) override {
+    ::ndk::ScopedAStatus setTypeCCommonInfo(const std::string& in_key, const std::string& in_value,
+                                            int32_t* _aidl_return) override {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus getChargeCommonInfo(const std::string& in_key, std::string* _aidl_return) override {
+    ::ndk::ScopedAStatus getChargeCommonInfo(const std::string& in_key,
+                                             std::string* _aidl_return) override {
         *_aidl_return = "";
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus setChargeCommonInfo(const std::string& in_key, const std::string& in_value, int32_t* _aidl_return) override {
+    ::ndk::ScopedAStatus setChargeCommonInfo(const std::string& in_key, const std::string& in_value,
+                                             int32_t* _aidl_return) override {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus getBatteryCommonInfo(const std::string& in_key, std::string* _aidl_return) override {
+    ::ndk::ScopedAStatus getBatteryCommonInfo(const std::string& in_key,
+                                              std::string* _aidl_return) override {
         *_aidl_return = "";
         return ScopedAStatus::ok();
     }
-    ::ndk::ScopedAStatus setBatteryCommonInfo(const std::string& in_key, const std::string& in_value, int32_t* _aidl_return) override {
+    ::ndk::ScopedAStatus setBatteryCommonInfo(const std::string& in_key,
+                                              const std::string& in_value,
+                                              int32_t* _aidl_return) override {
         *_aidl_return = 0;
         return ScopedAStatus::ok();
     }
