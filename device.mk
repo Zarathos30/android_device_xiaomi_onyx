@@ -254,6 +254,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     xiaomi.system.hypsys.common-service-dummy
 
+# MiSys
+PRODUCT_PACKAGES += \
+    vendor.xiaomi.hardware.misys.common-service
+
 # Health
 PRODUCT_PACKAGES += \
     android.hardware.health-service.qti \
