@@ -5,6 +5,10 @@
 
 package vendor.xiaomi.hardware.misys.common;
 
+import vendor.xiaomi.hardware.misys.common.Ashmem;
+import vendor.xiaomi.hardware.misys.common.FileInfo;
+import vendor.xiaomi.hardware.misys.common.IVCameraCallback;
+
 @VintfStability
 interface IMiSysImpl {
     // The order sets the transaction codes, keep it in sync with the stock interface.
