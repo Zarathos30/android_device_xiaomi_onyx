@@ -1,0 +1,5 @@
+service vendor.misys.common /vendor/bin/hw/vendor.xiaomi.hardware.misys.common-service
+    class hal
+    user system
+    group system camera cameraserver
+    interface aidl vendor.xiaomi.hardware.misys.common.IMiSysImpl/default

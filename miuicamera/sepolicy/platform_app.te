@@ -6,6 +6,13 @@ binder_call(platform_app_36, hal_camera_default)
 allow platform_app hal_aidlbgservice_service:service_manager find;
 allow platform_app_36 hal_aidlbgservice_service:service_manager find;
 
+# MiSys, to hand watermark data to the camera HAL
+allow platform_app hal_misys_xiaomi_service:service_manager find;
+allow platform_app_36 hal_misys_xiaomi_service:service_manager find;
+binder_call(platform_app, hal_misys_xiaomi)
+binder_call(platform_app_36, hal_misys_xiaomi)
+allow hal_misys_xiaomi { platform_app platform_app_36 }:fd use;
+
 allow platform_app adsprpcd_file:dir { open read search };
 allow platform_app_36 adsprpcd_file:dir { open read search };
 

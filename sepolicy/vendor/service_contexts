@@ -26,6 +26,9 @@ vendor.dolby.dvs.IDvs/default u:object_r:dvs_aidl_service:s0
 # Fingerprint
 vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel/default                    u:object_r:vendor_hal_fingerprint_service_xiaomi:s0
 
+# MiSys
+vendor.xiaomi.hardware.misys.common.IMiSysImpl/default    u:object_r:hal_misys_xiaomi_service:s0
+
 # HypSys
 xiaomi.system.hypsys.common.IHypSysSsi/default            u:object_r:hal_hypsys_vendor_service:s0
 xiaomi.system.hypsys.common.IHypSysSsiIntl/default            u:object_r:hal_hypsys_vendor_service:s0
