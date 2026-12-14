@@ -119,8 +119,8 @@ vendor/lib64/libmikaraoke.so
 vendor/lib64/libmis6.so
 vendor/lib64/libmisfpsop.so
 vendor/lib64/libmisops.so
-vendor/lib64/libmisops_3.0.so
-vendor/lib64/libmisops_3.5.so
+vendor/lib64/libmisops_3.0.so;FIX_SONAME
+vendor/lib64/libmisops_3.5.so;FIX_SONAME
 vendor/lib64/libmisoundfx_aidl_ext.so;SYMLINK=vendor/lib64/soundfx/libmisoundfx_aidl.so
 vendor/lib64/libmisoundsa.so
 vendor/lib64/libpal_net_if.so
