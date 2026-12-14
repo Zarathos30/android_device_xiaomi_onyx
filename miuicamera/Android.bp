@@ -8,3 +8,11 @@ cc_library {
     name: "libgui_shim_miuicamera",
     srcs: ["libgui_shim_miuicamera.c"],
 }
+
+cc_library_shared {
+    name: "libmicamera_uhdr_shim",
+    vendor: true,
+    srcs: ["MiCameraUltraHdrShim.cpp"],
+    shared_libs: ["liblog"],
+    ldflags: ["-Wl,-z,global"],
+}
