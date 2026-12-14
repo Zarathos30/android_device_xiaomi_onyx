@@ -91,6 +91,7 @@ on post-fs
 
 on early-boot
     # Allow subsystem (modem etc) debugging
+    start vendor.pd_mapper
     exec_background u:r:vendor_qti_init_shell_bg:s0 -- /vendor/bin/init.qti.write.sh /sys/devices/virtual/cvp/cvp/boot 1
 
 on boot

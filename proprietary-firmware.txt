@@ -1,4 +1,4 @@
-# All unpinned firmware below are extracted from onyx OS3.0.7.0.WOLCNXM
+# All unpinned firmware below are extracted from onyx OS4.0.4.0.XOLCNXM
 
 abl.img;AB
 aop.img;AB

@@ -1,4 +1,4 @@
-# All unpinned blobs below are extracted from onyx OS3.0.7.0.WOLCNXM
+# All unpinned blobs below are extracted from onyx OS4.0.4.0.XOLCNXM
 
 # ACDB
 odm/etc/acdbdata/Fluence/Fluence_acdb_cal.acdb
@@ -52,6 +52,7 @@ vendor/lib/rfsa/adsp/libdsp_streamer_binning.so
 vendor/lib/rfsa/adsp/libhalide_hexagon_remote_skel.so
 vendor/lib/rfsa/adsp/libhme_dsp_skel.so
 vendor/lib/rfsa/adsp/libmctfengine_skel.so
+vendor/lib/rfsa/adsp/libmi_vvc_lpf_skel.so
 vendor/lib/rfsa/adsp/libmialgo_basic_cdsp_skel.so
 vendor/lib/rfsa/adsp/libmialgo_rfs_cdsp_skel.so
 vendor/lib/rfsa/adsp/libmlawbpostproc_dsp_skel.so
@@ -118,6 +119,8 @@ vendor/lib64/libmikaraoke.so
 vendor/lib64/libmis6.so
 vendor/lib64/libmisfpsop.so
 vendor/lib64/libmisops.so
+vendor/lib64/libmisops_3.0.so
+vendor/lib64/libmisops_3.5.so
 vendor/lib64/libmisoundfx_aidl_ext.so;SYMLINK=vendor/lib64/soundfx/libmisoundfx_aidl.so
 vendor/lib64/libmisoundsa.so
 vendor/lib64/libpal_net_if.so
@@ -248,6 +251,7 @@ vendor/etc/init/cnd.rc
 vendor/etc/init/qms.rc
 vendor/etc/seccomp_policy/qms.policy
 vendor/etc/vintf/manifest/qcrilhook-saidl.xml
+vendor/etc/vintf/manifest/qms-dmapconsent-saidl.xml
 vendor/etc/vintf/manifest/qms-saidl.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.data.connectionaidl.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.data.iwlandata.xml
@@ -369,15 +373,15 @@ odm/etc/camera/NGT_compressed.bin
 odm/etc/camera/SensePR_scene_configs.json
 odm/etc/camera/TStools_default_param.json
 odm/etc/camera/Version.txt
-odm/etc/camera/af_class_all.dlc
-odm/etc/camera/af_class_human.dlc
-odm/etc/camera/af_classify.dlc
-odm/etc/camera/af_detect_1st.dlc
-odm/etc/camera/af_detect_2nd.dlc
-odm/etc/camera/af_detect_3rd.dlc
-odm/etc/camera/af_saliency.dlc
-odm/etc/camera/af_track_backbone.dlc
-odm/etc/camera/af_track_head.dlc
+odm/etc/camera/af_class_all.minn
+odm/etc/camera/af_class_human.minn
+odm/etc/camera/af_classify.minn
+odm/etc/camera/af_detect_1st.minn
+odm/etc/camera/af_detect_2nd.minn
+odm/etc/camera/af_detect_3rd.minn
+odm/etc/camera/af_saliency.minn
+odm/etc/camera/auto_focus_stark_search.minn
+odm/etc/camera/auto_focus_stark_template.minn
 odm/etc/camera/ailab_modules/body_classifier.dlc
 odm/etc/camera/ailab_modules/body_landmarker.dlc
 odm/etc/camera/ailab_modules/eye_classifier.dlc
@@ -1638,6 +1642,7 @@ vendor/lib64/hw/com.qti.chi.offline.so
 vendor/lib64/hw/com.qti.chi.override.so
 vendor/lib64/immunesystem.db.sqlite3.so
 vendor/lib64/libAF.so
+vendor/lib64/libauto_focus_stark.so
 vendor/lib64/libDISAlgos.so
 vendor/lib64/libDlhookDumpStates.so
 vendor/lib64/libFS.so
@@ -1693,6 +1698,7 @@ vendor/lib64/libcom.xiaomi.debug.so
 vendor/lib64/libcom.xiaomi.ecoenginemonitor.so
 vendor/lib64/libcom.xiaomi.eventcallback.so
 vendor/lib64/libcom.xiaomi.grallocutils.so
+vendor/lib64/libcom.xiaomi.ionutils.so
 vendor/lib64/libcom.xiaomi.mawutils.so
 vendor/lib64/libcom.xiaomi.mawutilsold.so
 vendor/lib64/libcom.xiaomi.metadatautils.so
@@ -1755,9 +1761,7 @@ vendor/lib64/liboischannel.so
 vendor/lib64/libopencv.so
 vendor/lib64/libopencv3a.so
 vendor/lib64/libopencv_core.so
-vendor/lib64/libopencv_core_se.so
 vendor/lib64/libopencv_imgproc.so
-vendor/lib64/libopencv_imgproc_se.so
 vendor/lib64/libopestriping.so
 vendor/lib64/libos.so
 vendor/lib64/libpostprocinfo.so
@@ -2277,6 +2281,8 @@ vendor/lib64/libqdcm-json-mode-parser.so
 vendor/lib64/libqdcm-mode-parser.so
 vendor/lib64/libsdm-brightnessaware-parser.so
 vendor/lib64/libsdmclient.so
+odm/lib64/libframemasterintf.so
+odm/lib64/vendor.xiaomi.hardware.framemaster-V1-ndk.so
 vendor/lib64/libsdmcore.so
 vendor/lib64/libsdmdal.so
 vendor/lib64/libsdmutils.so
@@ -2333,6 +2339,7 @@ product/etc/displayconfig/display_id_4630947258895476883.xml:vendor/etc/displayc
 
 # Displayfeature
 odm/lib64/hw/displayfeature.default.so
+odm/lib64/libdynamicelvss.so
 odm/lib64/libMiDispDevManager.so
 odm/lib64/libadaptivehdr.so
 odm/lib64/libcolortempmode.so
@@ -2463,16 +2470,6 @@ odm/etc/disp0/mdss_dsi_o10u_42_02_0a_dsc_vid/mi_gc_0.txt
 odm/etc/disp0/mdss_dsi_o10u_42_02_0a_dsc_vid/mi_gc_1.txt
 odm/etc/disp0/mdss_dsi_o10u_42_02_0a_dsc_vid/mi_gc_2.txt
 odm/etc/disp0/mdss_dsi_o10u_42_02_0a_dsc_vid/mi_gc_3.txt
-vendor/etc/display/sm8750_sr_1x_y1280x720.dlc
-vendor/etc/display/sm8750_sr_1x_y544x960.dlc
-vendor/etc/display/sm8750_sr_1x_y720x1280.dlc
-vendor/etc/display/sm8750_sr_1x_y960x544.dlc
-vendor/etc/display/sm8750_sr_2x_y1280x720.dlc
-vendor/etc/display/sm8750_sr_2x_y544x960.dlc
-vendor/etc/display/sm8750_sr_2x_y720x1280.dlc
-vendor/etc/display/sm8750_sr_2x_y960x544.dlc
-vendor/etc/display/sm8750_sr_3x_y384x640.dlc
-vendor/etc/display/sm8750_sr_3x_y640x384.dlc
 
 # Dolby
 odm/bin/hw/dvs-aidl-service
@@ -2565,7 +2562,6 @@ vendor/lib64/libloc_core.so
 vendor/lib64/libloc_eng_hub.so
 vendor/lib64/libloc_mq_client.so
 vendor/lib64/libloc_qwes_iface.so
-vendor/lib64/libloc_ril_client.so
 vendor/lib64/libloc_socket.so
 vendor/lib64/libloc_util.so
 vendor/lib64/liblocation_api.so
@@ -2690,6 +2686,7 @@ vendor/etc/init/vendor.qti.media.c2@1.0-service.rc
 vendor/etc/init/vendor.qti.media.c2audio@1.0-service.rc
 vendor/etc/media_codecs_dolby_audio.xml
 vendor/etc/media_codecs_mi_c2_audio.xml
+vendor/etc/encoder16k_aihc.minn
 vendor/etc/media_codecs_performance_tuna_v0.xml
 vendor/etc/media_codecs_tuna_v0.xml
 vendor/etc/media_tuna_v0/video_system_specs.json
@@ -2703,17 +2700,18 @@ vendor/lib64/libApeSwDec.so
 vendor/lib64/libEvrcSwCodec.so
 vendor/lib64/libFlacSwDec.so
 vendor/lib64/libQcelp13SwCodec.so
-vendor/lib64/lib_AIVC_decoder.so
-vendor/lib64/lib_AIVC_encoder.so
+vendor/lib64/lib_decoder_aihc.so
+vendor/lib64/lib_encoder_aihc.so
 vendor/lib64/libcodec2_soft_ac4dec.so
-vendor/lib64/libcodec2_soft_aivc_dec.so
-vendor/lib64/libcodec2_soft_aivc_enc.so
+vendor/lib64/libcodec2_soft_aihc_dec.so
+vendor/lib64/libcodec2_soft_aihc_enc.so
 vendor/lib64/libcodec2_soft_ddpdec.so
 vendor/lib64/libcodec2_soft_mihc_dec.so
 vendor/lib64/libcodec2_soft_mihc_enc.so
 vendor/lib64/libcodec2_store_mi.so
 vendor/lib64/libdeccfg.so
 vendor/lib64/libdsd2pcm.so
+vendor/lib64/libnova.so
 vendor/lib64/libqc2audio_base.so
 vendor/lib64/libqc2audio_basecodec.so
 vendor/lib64/libqc2audio_core.so
@@ -2731,7 +2729,9 @@ vendor/lib64/libqcodec2_filterbase.so
 vendor/lib64/libqcodec2_hooks.so
 vendor/lib64/libqcodec2_imgtxrfilter.so
 vendor/lib64/libqcodec2_mockfilter.so
+vendor/lib64/libmi266.so
 vendor/lib64/libqcodec2_platform.so
+vendor/lib64/libqcodec2_roiencfilter.so
 vendor/lib64/libqcodec2_streaminteg_filter.so
 vendor/lib64/libqcodec2_utils.so
 vendor/lib64/libqcodec2_v4l2codec.so
@@ -2749,12 +2749,12 @@ vendor/lib64/vendor.xiaomi.hardware.mlipay-V1-ndk.so
 # Memory
 vendor/lib64/vendor.qti.memory.pasrmanager-V1-ndk.so
 
-# MiuiCamera
-product/priv-app/MiuiCamera/MiuiCamera.apk:system/priv-app/MiuiCamera/MiuiCamera.apk;OVERRIDES=Aperture
-system_ext/lib64/libcamera_algoup_jni.xiaomi.so:system/lib64/libcamera_algoup_jni.xiaomi.so
-system_ext/lib64/libcamera_mianode_jni.xiaomi.so:system/lib64/libcamera_mianode_jni.xiaomi.so
-system_ext/lib64/libmicampostproc_client.so:system/lib64/libmicampostproc_client.so
-system_ext/lib64/vendor.xiaomi.hardware.campostproc@1.0.so:system/lib64/vendor.xiaomi.hardware.campostproc@1.0.so
+# MiuiCamera - OS3.0.7.0.WOLCNXM
+product/priv-app/MiuiCamera/MiuiCamera.apk:system/priv-app/MiuiCamera/MiuiCamera.apk;OVERRIDES=Aperture|779bcf2cba75c95cc37a99f2ba6abc07d77cfdde|2666bc4b665549f8f4775cf32d3364eb14621bae
+system_ext/lib64/libcamera_algoup_jni.xiaomi.so:system/lib64/libcamera_algoup_jni.xiaomi.so|11072e0fcb467a4acd4bec6d811158523b56f13e|c067812ddfd875d5a94a69eaf534bc444a7e66a2
+system_ext/lib64/libcamera_mianode_jni.xiaomi.so:system/lib64/libcamera_mianode_jni.xiaomi.so|c145fe020a902dd2ca48687c96aac0b85d5c377c|49334c7b4f088e030367e59cfd19accbd3b1835a
+system_ext/lib64/libmicampostproc_client.so:system/lib64/libmicampostproc_client.so|d5e756e13b657e26fa073bb67b7443aa51a96802|06f5f8fcf16e32004cb97b55bb29e17ebf895078
+system_ext/lib64/vendor.xiaomi.hardware.campostproc@1.0.so:system/lib64/vendor.xiaomi.hardware.campostproc@1.0.so|7d25559269d882f989f84db260eb1b225d159c44
 
 # NFC
 odm/etc/libnfc-nci.conf:vendor/etc/libnfc-nci.conf
@@ -2766,11 +2766,8 @@ vendor/lib64/libsn220u_fw.so
 vendor/etc/public.libraries.txt
 
 # Neural networks
-vendor/data/model/seg_quantized.serialized.8750.pertensor_512_cls3r.bin
 vendor/etc/ASR_binary/Whisper/libQnnHtpV79Skel.so
 vendor/etc/ASR_binary/Whisper/speech_float.eai
-vendor/etc/decoder.serialized.8750.O3.bin
-vendor/etc/encoder.serialized.8750.O3.bin
 vendor/lib64/libQnnChrometraceProfilingReader.so
 vendor/lib64/libQnnCpu.so
 vendor/lib64/libQnnDsp.so
@@ -2797,7 +2794,6 @@ vendor/lib64/libQnnLpaiNetRunExtensions.so
 vendor/lib64/libQnnModelDlc.so
 vendor/lib64/libQnnSaver.so
 vendor/lib64/libQnnSystem.so
-vendor/lib64/libSEGModel.so
 
 # Peripheral manager
 vendor/bin/pm-proxy
@@ -2865,18 +2861,10 @@ vendor/bin/init.qti.qcv.sh
 vendor/etc/init/init.qti.qcv.rc
 
 # QESDK
-system_ext/app/FrameworksUtilsSysService/FrameworksUtilsSysService.apk
 system_ext/etc/vintf/manifest/vendor.qti.qesdsys.service.xml
 system_ext/lib64/libqesdk_ndk_platform.qti.so
-vendor/bin/qesdk-manager
-vendor/bin/qesdk-secmanager
 vendor/bin/snapdragon_services
-vendor/etc/init/qesdk-manager.rc
-vendor/etc/init/qesdk-secmanager.rc
 vendor/etc/init/snapdragon_services.rc
-vendor/etc/seccomp_policy/qesdk.policy
-vendor/etc/seccomp_policy/qesdksec.policy
-vendor/etc/vintf/manifest/qesdk-manager.xml
 vendor/etc/vintf/manifest/snapdragon_services.xml
 vendor/lib64/liblocation_qesdk.so
 vendor/lib64/libqesdk2_0.so
@@ -2953,7 +2941,6 @@ product/framework/uimgbalibrary.jar
 product/framework/uimgbamanagerlibrary.jar
 product/framework/uimservicelibrary.jar
 system/etc/sysconfig/qti_whitelist.xml
-system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
 system_ext/etc/permissions/qcrilhook.xml
 system_ext/etc/permissions/qti_permissions.xml
 system_ext/etc/permissions/telephony_system-ext_privapp-permissions-qti.xml
@@ -2979,7 +2966,6 @@ system_ext/lib64/lib-imsvideocodec.so
 system_ext/lib64/lib-imsvt.so
 system_ext/lib64/lib-imsvtextutils.so
 system_ext/lib64/lib-imsvtutils.so
-system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimscamera_jni.so
 system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so
 system_ext/lib64/vendor.qti.ImsRtpService-V1-ndk.so
 system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk.so
@@ -3480,7 +3466,6 @@ system_ext/etc/permissions/wfd-system-ext-privapp-permissions-qti.xml|6669d5ee46
 system_ext/etc/seccomp_policy/wfdservice64.policy|1e331272649395423b11c575892e0bdc9433b820
 system_ext/etc/wfdconfigsink.xml|7bbf8092ff574be7ed951b1a4026471f51e4b6f5
 system_ext/lib64/libmmosal.so|652aa00e3df35ec56fdd78b02c826bd2ba18f606
-system_ext/lib64/libmmparser_lite.so|16dc1b74779e21684f26c06f31cd092f0afdd584
 system_ext/lib64/libmmrtpdecoder.so|51c486b525879c1239062f0fa6b591c3e0abaaa0
 system_ext/lib64/libmmrtpencoder.so|946d85b6b852ee95e17b40b00c4c85ebfa72c85c
 system_ext/lib64/libwfdavenhancements.so|e5a06c6ea07c0cd4ebb73b030b87bf5e51a553e3
