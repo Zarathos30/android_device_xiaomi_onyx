@@ -23,8 +23,8 @@ PRODUCT_SYSTEM_NAME := onyx
 PRODUCT_SYSTEM_DEVICE := onyx
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="onyx-user 16 BP2A.250605.031.A3 OS3.0.7.0.WOLCNXM release-keys" \
-    BuildFingerprint=Redmi/onyx/onyx:16/BP2A.250605.031.A3/OS3.0.7.0.WOLCNXM:user/release-keys \
+    BuildDesc="onyx-user 17 CP2A.260605.016 OS4.0.4.0.XOLCNXM release-keys" \
+    BuildFingerprint=Redmi/onyx/onyx:17/CP2A.260605.016/OS4.0.4.0.XOLCNXM:user/release-keys \
     DeviceName=$(PRODUCT_SYSTEM_DEVICE) \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME)
 
