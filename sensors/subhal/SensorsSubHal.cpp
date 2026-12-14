@@ -43,8 +43,8 @@ SensorsSubHal::SensorsSubHal()
     uint32_t version = 0;
     auto impl = get_sub_hal(&version);
     if (!impl || version != SUB_HAL_2_1_VERSION) {
-        LOG(ERROR) << __func__ << ": " << kLibName << " sub HAL version " << version
-                   << " is not " << SUB_HAL_2_1_VERSION;
+        LOG(ERROR) << __func__ << ": " << kLibName << " sub HAL version " << version << " is not "
+                   << SUB_HAL_2_1_VERSION;
         return;
     }
     impl_ = impl;
