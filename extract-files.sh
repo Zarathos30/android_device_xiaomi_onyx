@@ -425,6 +425,10 @@ function blob_fixup() {
                 _ZN5mihal12StreamWraper14requestBuffersEjRNSt3__16vectorIPNS_18StreamBufferWraperENS1_9allocatorIS4_EEEE \
                 _ZThn8_N5mihal12VendorCamera19getStreamByStreamIdEi
             ;;
+        vendor/lib64/libmicamera_hal_policy.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --add-needed "libmicamera_uhdr_shim.so" "${2}"
+            ;;
         vendor/lib64/libqcodec2_core.so)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --add-needed "libcodec2_shim.so" "${2}"
