@@ -185,30 +185,11 @@ function extract_firmware_from_dir() {
 function blob_fixup() {
     case "${1}" in
         odm/bin/hw/vendor.xiaomi.hw.touchfeature-service | \
-            odm/lib64/libadaptivehdr.so | \
-            odm/lib64/libcolortempmode.so | \
-            odm/lib64/libdither.so | \
             odm/lib64/libdynamicelvss.so | \
-            odm/lib64/libflatmode.so | \
-            odm/lib64/libhistprocess.so | \
-            odm/lib64/libmiBrightness.so | \
-            odm/lib64/libmiSensorCtrl.so | \
-            odm/lib64/libpaperMode.so | \
-            odm/lib64/librhytheyecare.so | \
-            odm/lib64/libsdr2hdr.so | \
-            odm/lib64/libsre.so | \
-            odm/lib64/libtruetone.so | \
-            odm/lib64/libvideomode.so | \
             vendor/lib64/hw/camera.qcom.so | \
             vendor/lib64/libgnss.so)
             [ "$2" = "" ] && return 0
             replace_needed "${2}" "android.hardware.sensors-V2-ndk.so" "android.hardware.sensors-V3-ndk.so"
-            ;;
-        odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl)
-            [ "$2" = "" ] && return 0
-            replace_needed "${2}" "android.hardware.graphics.common-V5-ndk.so" "android.hardware.graphics.common-V7-ndk.so"
-            replace_needed "${2}" "android.hardware.sensors-V2-ndk.so" "android.hardware.sensors-V3-ndk.so"
-            replace_needed "${2}" "libtinyxml2.so" "libtinyxml2-v34.so"
             ;;
         odm/etc/camera/enhance_motiontuning.xml | \
             odm/etc/camera/motiontuning.xml)
@@ -238,9 +219,7 @@ function blob_fixup() {
             odm/lib64/camera/plugins/com.xiaomi.plugin.offlinetintlesshdr.so | \
             odm/lib64/camera/plugins/com.xiaomi.plugin.offlineyuvreprocess.so | \
             odm/lib64/camera/plugins/com.xiaomi.plugin.offlineyuvsplit.so | \
-            odm/lib64/libmiXmlParser.so | \
             vendor/bin/hw/vendor.qti.camera.provider-service_64 | \
-            vendor/bin/hw/vendor.qti.hardware.display.composer-service | \
             vendor/bin/poweropt-service | \
             vendor/lib64/libaodoptfeature.so | \
             vendor/lib64/libapengine.so | \
@@ -251,7 +230,6 @@ function blob_fixup() {
             vendor/lib64/libmicamera_aidl_provider.so | \
             vendor/lib64/libpowercore.so | \
             vendor/lib64/libpsmoptfeature.so | \
-            vendor/lib64/libsdmclient.so | \
             vendor/lib64/libsimulation.so | \
             vendor/lib64/libstandbyfeature.so | \
             vendor/lib64/soundfx/libquasar.so)
@@ -282,11 +260,6 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             blob_fixup_graphic_buffer_size "${2}" \
                 _ZN20SkinBeautifierPlugin13processBufferEP11ImageParamsS1_NSt3__110shared_ptrI10MiMetadataEES1_S1_
-            ;;
-        odm/lib64/hw/displayfeature.default.so)
-            [ "$2" = "" ] && return 0
-            replace_needed "${2}" "android.hardware.sensors-V2-ndk.so" "android.hardware.sensors-V3-ndk.so"
-            replace_needed "${2}" "libtinyxml2.so" "libtinyxml2-v34.so"
             ;;
         odm/lib64/libAncHumanPreviewBokeh.so | \
             odm/lib64/libMiEmojiEffect.so | \
@@ -406,11 +379,6 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             blob_fixup_graphic_buffer_size "${2}" \
                 _ZN18MAWBufferAllocator18AllocGraphicBufferEjjijPPcRi
-            ;;
-        vendor/lib64/libgpu_tonemapper.so)
-            [ "$2" = "" ] && return 0
-            blob_fixup_graphic_buffer_size "${2}" \
-                _ZN15EGLImageWrapper4wrapEPKv
             ;;
         vendor/lib64/libmicamera_hal_core.so)
             [ "$2" = "" ] && return 0

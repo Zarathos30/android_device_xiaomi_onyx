@@ -155,7 +155,9 @@ PRODUCT_PACKAGES += \
     libqdMetaData \
     libqdutils \
     libqservice \
+    mapper.qti \
     vendor.qti.hardware.display.allocator-service \
+    vendor.qti.hardware.display.composer-service \
     vendor.qti.hardware.display.demura-service \
     vendor.qti.hardware.display.snapalloc-impl
 
@@ -168,6 +170,8 @@ PRODUCT_PACKAGES += \
 DISPLAY_HAL_DIR := hardware/qcom-caf/sm8750/display
 
 PRODUCT_COPY_FILES += \
+    $(DISPLAY_HAL_DIR)/core/config/snapdragon_color_libs_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/snapdragon_color_libs_config.xml \
+    $(DISPLAY_HAL_DIR)/hal/config/clstc_config_library.xml:$(TARGET_COPY_OUT_VENDOR)/etc/clstc_config_library.xml \
     $(DISPLAY_HAL_DIR)/core/snapalloc/resources/camera_alignments.json:$(TARGET_COPY_OUT_VENDOR)/etc/display/camera_alignments.json \
     $(DISPLAY_HAL_DIR)/core/snapalloc/resources/cpu_alignments.json:$(TARGET_COPY_OUT_VENDOR)/etc/display/cpu_alignments.json \
     $(DISPLAY_HAL_DIR)/core/snapalloc/resources/default_alignments.json:$(TARGET_COPY_OUT_VENDOR)/etc/display/default_alignments.json \
