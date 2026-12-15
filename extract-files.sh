@@ -185,7 +185,6 @@ function extract_firmware_from_dir() {
 function blob_fixup() {
     case "${1}" in
         odm/bin/hw/vendor.xiaomi.hw.touchfeature-service | \
-            odm/lib64/libdynamicelvss.so | \
             vendor/lib64/hw/camera.qcom.so | \
             vendor/lib64/libgnss.so)
             [ "$2" = "" ] && return 0
