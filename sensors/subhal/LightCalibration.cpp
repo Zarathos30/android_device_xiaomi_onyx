@@ -93,9 +93,6 @@ LightCalibration::LightCalibration() {
         return;
     }
     const std::string config = configForPanel();
-    if (!loadLeakageTable(config, "panel_Info_cali_ori", &mFullWhite)) {
-        LOG(WARNING) << "no full white leakage table, screen content will not be compensated";
-    }
     loadCwbInfo(config);
     if (!loadCoefficients(kRegistryDir)) {
         LOG(WARNING) << "no ALS coefficients in the sensor registry, falling back to the "
@@ -291,12 +288,11 @@ float LightCalibration::interpolate(const std::vector<LeakageRow>& table, int32_
 }
 
 float LightCalibration::leakage(int32_t brightness, bool ir) const {
-    const float dark = interpolate(mLeakage, brightness, ir);
+    // The factory table is white-screen leakage, so scale it by how lit the pixels over the
+    // sensor are; until the first writeback arrives, assume white.
+    const float white = interpolate(mLeakage, brightness, ir);
     const float content = mContentLevel.load();
-    if (content >= 0.f && mFullWhite.size() > 1) {
-        return dark + (interpolate(mFullWhite, brightness, ir) - dark) * content;
-    }
-    return dark;
+    return content >= 0.f ? white * content : white;
 }
 
 float LightCalibration::leakageAls(int32_t brightness) const {
