@@ -20,7 +20,7 @@ constexpr char kCaliJson[] = "/mnt/vendor/persist/sensors/lightSensorCali.json";
 constexpr char kConfigJson[] = "/odm/etc/sensors/config/lightSensorConfig.json";
 constexpr char kConfigJsonSec[] = "/odm/etc/sensors/config/lightSensorConfigSec.json";
 constexpr char kPanelInfo[] = "/sys/class/mi_display/disp-DSI-0/panel_info";
-constexpr char kPrimaryPanel[] = "panel_name=mdss_dsi_n16t_42_02_0a_dsc_vid";
+constexpr char kPrimaryPanel[] = "panel_name=mdss_dsi_o10u_42_02_0a_dsc_vid";
 
 const char* configForPanel() {
     std::string info;
