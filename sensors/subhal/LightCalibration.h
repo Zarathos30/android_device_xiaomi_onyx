@@ -53,7 +53,6 @@ class LightCalibration {
     bool loadConfigCoefficients(const std::string& path);
     void loadCwbInfo(const std::string& path);
     std::vector<LeakageRow> mLeakage;
-    std::vector<LeakageRow> mFullWhite;
     CwbInfo mCwb;
     std::atomic<float> mContentLevel{-1.f};
     float mCoef0A = 0.f, mCoef1A = 0.f, mDgfA = 0.f;
