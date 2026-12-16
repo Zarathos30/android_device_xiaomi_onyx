@@ -3,12 +3,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-on boot
-    chown system system /sys/module/kprofiles/parameters/auto_kprofiles
-    chmod 0660 /sys/module/kprofiles/parameters/auto_kp
-    chown system system /sys/kernel/kprofiles/kp_mode
-    chmod 0660 /sys/kernel/kprofiles/kp_mode
-
 on property:vendor.post_boot.parsed=1
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor schedutil
     write /sys/devices/system/cpu/cpu1/cpufreq/scaling_governor schedutil
