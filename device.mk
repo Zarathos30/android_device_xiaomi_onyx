@@ -233,6 +233,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
 
+# GMS
+ifeq ($(WITH_GMS),true)
+$(call inherit-product, vendor/google/gms/arm64/arm64-vendor.mk)
+endif
+
 # Graphics
 TARGET_USES_VULKAN = true
 
