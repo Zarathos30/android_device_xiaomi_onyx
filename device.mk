@@ -451,8 +451,7 @@ PRODUCT_PACKAGES += \
     qspa_vendor.rc
 
 # Parts
-PRODUCT_PACKAGES += \
-    XiaomiParts
+$(call inherit-product, packages/apps/XiaomiParts/parts.mk)
 
 # Sensors
 PRODUCT_PACKAGES += \
