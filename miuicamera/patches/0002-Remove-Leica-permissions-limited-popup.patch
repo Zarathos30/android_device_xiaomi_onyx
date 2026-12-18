@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zenin1504 <me.zenin1504.dev@gmail.com>
-Date: Fri, 18 Dec 2026 06:35:10 +0100
+Date: Sun, 6 Dec 2026 06:26:22 +0100
 Subject: [PATCH 2/8] Remove Leica permissions limited popup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -8,26 +8,22 @@ Content-Transfer-Encoding: 8bit
 
 It shows "权限受限，请联系研发" (permissions limited, contact R&D).
 
-Change-Id: Ic1030edf9df8978e5e7476abb98c2c47c98e682c
-Signed-off-by: zenin1504 <me.zenin1504.dev@gmail.com>
+Change-Id: Ifc20cc2796c07247d5c55167d3d048cd83cb6481
 ---
- smali/com/android/camera/a$c.smali | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ smali/com/android/camera/ActivityBase$c.smali | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/smali/com/android/camera/a$c.smali b/smali/com/android/camera/a$c.smali
-index f88953564..108829eb0 100644
---- a/smali/com/android/camera/a$c.smali
-+++ b/smali/com/android/camera/a$c.smali
-@@ -77,11 +77,8 @@
+diff --git a/smali/com/android/camera/ActivityBase$c.smali b/smali/com/android/camera/ActivityBase$c.smali
+index 137df7e83..7d9147116 100644
+--- a/smali/com/android/camera/ActivityBase$c.smali
++++ b/smali/com/android/camera/ActivityBase$c.smali
+@@ -81,9 +81,6 @@
      goto/16 :goto_1
  
      :pswitch_1
--    const v0, 0x7f140ce1
- 
--    invoke-static {v3, v0}, LF1/m4;->g(Landroid/app/Activity;I)V
+-    const p1, 0x7f140abd
 -
--    return-void
-+    goto/16 :goto_1
+-    invoke-static {p0, p1, v7}, Lz/f1;->b(Landroid/content/Context;IZ)V
  
-     :pswitch_2
-     iget-object v0, v3, Lcom/android/camera/a;->D0:LH8/h;
+     goto/16 :goto_1
+ 

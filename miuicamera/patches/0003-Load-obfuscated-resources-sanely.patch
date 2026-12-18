@@ -1,40 +1,39 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zenin1504 <me.zenin1504.dev@gmail.com>
-Date: Fri, 18 Dec 2026 06:35:13 +0100
+Date: Sun, 6 Dec 2026 06:26:45 +0100
 Subject: [PATCH 3/8] Load obfuscated resources sanely
 
 When a drawable's obfuscated asset path does not exist, fall back to
 ResourcesCompat.getDrawable() instead of crashing.
 
-Change-Id: I997fbd6ad63a4fb770cebf93de080d23e818f8a5
-Signed-off-by: zenin1504 <me.zenin1504.dev@gmail.com>
+Change-Id: I15c9718fc519398e4daff82485460e0e24c251c0
 ---
- smali_classes4/Sf/a.smali | 18 +++++++++++++++++-
+ smali_classes3/F7/a.smali | 18 +++++++++++++++++-
  1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/smali_classes4/Sf/a.smali b/smali_classes4/Sf/a.smali
-index 58813ad83..6bf6efbf5 100644
---- a/smali_classes4/Sf/a.smali
-+++ b/smali_classes4/Sf/a.smali
-@@ -141,7 +141,7 @@
+diff --git a/smali_classes3/F7/a.smali b/smali_classes3/F7/a.smali
+index 5f3049d25..8003d4902 100644
+--- a/smali_classes3/F7/a.smali
++++ b/smali_classes3/F7/a.smali
+@@ -168,7 +168,7 @@
  .end method
  
- .method public static d(Landroid/content/res/Resources;ILjava/lang/Integer;)Landroid/graphics/drawable/Drawable;
+ .method public static c(Landroid/content/res/Resources;ILjava/lang/Integer;)Landroid/graphics/drawable/Drawable;
 -    .locals 5
 +    .locals 6
+     .param p1    # I
+         .annotation build Landroidx/annotation/IdRes;
+         .end annotation
+@@ -234,6 +234,8 @@
+     move p2, v2
  
-     invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getResourceTypeName(I)Ljava/lang/String;
- 
-@@ -205,6 +205,8 @@
      :goto_0
-     const/4 v3, 0x1
- 
 +    move v5, p1
 +
-     invoke-virtual {p0, p1, p2, v0, v3}, Landroid/content/res/Resources;->getValueForDensity(IILandroid/util/TypedValue;Z)V
+     const/4 v3, 0x1
  
-     iget-object p1, v0, Landroid/util/TypedValue;->string:Ljava/lang/CharSequence;
-@@ -223,9 +225,12 @@
+     invoke-virtual {p0, p1, p2, v0, v3}, Landroid/content/res/Resources;->getValueForDensity(IILandroid/util/TypedValue;Z)V
+@@ -254,9 +256,12 @@
  
      move-result-object p2
  
@@ -46,12 +45,11 @@ index 58813ad83..6bf6efbf5 100644
 +    .catch Ljava/io/FileNotFoundException; {:try_start_9 .. :try_end_9} :catch_9
  
      :try_start_0
-     invoke-static {p2}, LFv/o;->e(Ljava/lang/Object;)V
-@@ -310,4 +315,15 @@
-     invoke-static {p2, p0}, LAv/b;->f(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+     const-string v3, "`is`"
+@@ -315,6 +320,17 @@
  
-     throw p1
-+
+     goto :goto_3
+ 
 +    :catch_9
 +    move-exception p2
 +
@@ -62,4 +60,7 @@ index 58813ad83..6bf6efbf5 100644
 +    move-result-object p0
 +
 +    return-object p0
- .end method
++
+     :goto_2
+     :try_start_3
+     throw p0
