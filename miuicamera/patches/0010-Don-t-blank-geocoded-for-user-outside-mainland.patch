@@ -1,0 +1,103 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lolipuru <banstellazz@gmail.com>
+Date: Fri, 11 Dec 2026 02:28:49 +0700
+Subject: [PATCH 10/12] Don't blank geocoded for user outside mainland
+
+certain watermark on china model are geocoded, and won't apply location if user living outside mainland
+
+Change-Id: I7fd918b49ae2ba0ed454f47037504a84c471bfba
+---
+ smali/Q5/e.smali                               | 13 -------------
+ .../wmSettingV2/WmSettingFragment.smali        |  8 +-------
+ smali/w5/c.smali                               | 18 +++++++-----------
+ 3 files changed, 8 insertions(+), 31 deletions(-)
+
+diff --git a/smali/Q5/e.smali b/smali/Q5/e.smali
+index f60e4a91..fd991b2e 100644
+--- a/smali/Q5/e.smali
++++ b/smali/Q5/e.smali
+@@ -1326,19 +1326,6 @@
+     invoke-static {v1, v10, v2, v12, v13}, LQ5/e;->a(Landroid/location/Location;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+ 
+     :goto_1
+-    sget-object v1, LTe/b$b;->a:LTe/b;
+-
+-    invoke-virtual {v1}, LTe/b;->H()Z
+-
+-    move-result v1
+-
+-    if-nez v1, :cond_7
+-
+-    move-object v11, v8
+-
+-    goto :goto_2
+-
+-    :cond_7
+     move-object v8, v9
+ 
+     :goto_2
+diff --git a/smali/com/android/camera/fragment/watermark/wmSettingV2/WmSettingFragment.smali b/smali/com/android/camera/fragment/watermark/wmSettingV2/WmSettingFragment.smali
+index 58eda072..3c445779 100644
+--- a/smali/com/android/camera/fragment/watermark/wmSettingV2/WmSettingFragment.smali
++++ b/smali/com/android/camera/fragment/watermark/wmSettingV2/WmSettingFragment.smali
+@@ -143,13 +143,7 @@
+ 
+     iput v0, p0, Lcom/android/camera/fragment/watermark/wmSettingV2/WmSettingFragment;->curMinute:I
+ 
+-    sget-object v0, LTe/b$b;->a:LTe/b;
+-
+-    invoke-virtual {v0}, LTe/b;->H()Z
+-
+-    move-result v0
+-
+-    xor-int/lit8 v0, v0, 0x1
++    const/4 v0, 0x0
+ 
+     iput-boolean v0, p0, Lcom/android/camera/fragment/watermark/wmSettingV2/WmSettingFragment;->isGlobalDevice:Z
+ 
+diff --git a/smali/w5/c.smali b/smali/w5/c.smali
+index 07967332..876637c1 100644
+--- a/smali/w5/c.smali
++++ b/smali/w5/c.smali
+@@ -354,16 +354,6 @@
+         type = 0x0
+     .end annotation
+ 
+-    sget-boolean v0, LTe/b;->k:Z
+-
+-    sget-object v0, LTe/b$b;->a:LTe/b;
+-
+-    invoke-virtual {v0}, LTe/b;->H()Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_4
+-
+     invoke-virtual {p0}, Lw5/c;->b()Z
+ 
+     move-result v0
+@@ -864,6 +854,10 @@
+ 
+     const-string/jumbo v9, "\ud098\ud09b\ud097\ud095\ud080\ud09d\ud09b\ud09a"
+ 
++    sget-boolean v11, LTe/c;->m:Z
++
++    if-nez v11, :cond_0
++
+     if-eqz p4, :cond_0
+ 
+     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+@@ -1821,7 +1815,9 @@
+     goto/16 :goto_17
+ 
+     :cond_e
+-    sget-object v11, Ljava/util/Locale;->SIMPLIFIED_CHINESE:Ljava/util/Locale;
++    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
++
++    move-result-object v11
+ 
+     :goto_c
+     new-instance v12, Landroid/location/Geocoder;
+-- 
+2.53.0
+

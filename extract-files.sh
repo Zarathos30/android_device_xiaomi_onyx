@@ -443,9 +443,6 @@ function blob_fixup_dry() {
 # Initialize the helper
 setup_vendor "${DEVICE}" "${VENDOR}" "${ANDROID_ROOT}" false "${CLEAN_VENDOR}"
 
-# The MiuiCamera patches are made with apktool 2.9.3
-export APKTOOL="${MY_DIR}/extract-utils/apktool.jar"
-
 if [ -z "${ONLY_FIRMWARE}" ]; then
     extract "${MY_DIR}/proprietary-files.txt" "${SRC}" "${KANG}" --section "${SECTION}"
 fi
