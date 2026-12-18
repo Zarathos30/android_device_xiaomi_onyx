@@ -182,8 +182,24 @@ function extract_firmware_from_dir() {
     done
 }
 
+# Stock ramps use a 14-bit scale; Android expects normalized float rates.
+# Keep the panel calibration and HBM configuration intact.
+function blob_fixup_display_brightness() {
+    local FILE="${1}"
+    perl -0777 -pi -e \
+        's{<screenBrightnessMap(?:\s+interpolation="[^"]*")?>}{<screenBrightnessMap interpolation="linear">}g;
+         s{\n[ \t]*<screenBrightnessRamp(?:Fast|Slow)(?:Increase|Decrease)>[^<]*</screenBrightnessRamp(?:Fast|Slow)(?:Increase|Decrease)>}{}g;
+         s{</screenBrightnessMap>}{</screenBrightnessMap>\n    <screenBrightnessRampFastIncrease>0.3010010988</screenBrightnessRampFastIncrease>\n    <screenBrightnessRampFastDecrease>0.3010010988</screenBrightnessRampFastDecrease>\n    <screenBrightnessRampSlowIncrease>0.2408130875</screenBrightnessRampSlowIncrease>\n    <screenBrightnessRampSlowDecrease>0.2408130875</screenBrightnessRampSlowDecrease>}g' \
+        "${FILE}"
+}
+
 function blob_fixup() {
     case "${1}" in
+        vendor/etc/displayconfig/display_id_4630947173316895379.xml | \
+            vendor/etc/displayconfig/display_id_4630947258895476883.xml)
+            [ "$2" = "" ] && return 0
+            blob_fixup_display_brightness "${2}"
+            ;;
         odm/bin/hw/vendor.xiaomi.hw.touchfeature-service | \
             vendor/lib64/hw/camera.qcom.so | \
             vendor/lib64/libgnss.so)
