@@ -125,34 +125,36 @@ function apktool_patch() {
 
     local TMP_DIR
     TMP_DIR=$(mktemp -dp "${EXTRACT_TMP_DIR}")
-    "${JAVA}" -jar "${APKTOOL}" d "${APK_PATH}" -o "${TMP_DIR}" -f ${UNPACK_ARGS[@]}
+    "${JAVA}" -jar "${APKTOOL}" d "${APK_PATH}" -o "${TMP_DIR}" -f ${UNPACK_ARGS[@]} || return 1
 
+    # set -e is ignored in a subshell followed by ||, so check every step.
     (
-        set -e
-        cd "${TMP_DIR}"
-        git init -q
-        git -c user.name=extract -c user.email=extract@localhost commit -q --allow-empty -m 'Initial commit'
+        cd "${TMP_DIR}" || exit 1
+        git init -q || exit 1
+        git -c user.name=extract -c user.email=extract@localhost commit -q --allow-empty -m 'Initial commit' || exit 1
         while IFS= read -r FILE; do
-            [ -e "${FILE}" ] && git add -- "${FILE}"
+            if [ -e "${FILE}" ]; then
+                git add -- "${FILE}" || exit 1
+            fi
         done <<<"${AFFECTED}"
-        git -c user.name=extract -c user.email=extract@localhost commit -q --allow-empty -m 'Base'
+        git -c user.name=extract -c user.email=extract@localhost commit -q --allow-empty -m 'Base' || exit 1
 
         while IFS= read -r PATCH; do
             if git apply --reverse "${PATCH}" 2>/dev/null; then
-                git add -A -- $(git --work-tree /dev/null apply --numstat "${PATCH}" | cut -f3)
-                git -c user.name=extract -c user.email=extract@localhost commit -q -m "Revert: ${PATCH}"
+                git add -A -- $(git --work-tree /dev/null apply --numstat "${PATCH}" | cut -f3) || exit 1
+                git -c user.name=extract -c user.email=extract@localhost commit -q -m "Revert: ${PATCH}" || exit 1
             fi
         done < <(tac <<<"${PATCHES}")
 
         while IFS= read -r PATCH; do
             echo "Applying patch ${PATCH}"
-            git apply --reject "${PATCH}"
-            git add -A -- $(git --work-tree /dev/null apply --numstat "${PATCH}" | cut -f3)
-            git -c user.name=extract -c user.email=extract@localhost commit -q -m "Apply: ${PATCH}"
+            git apply "${PATCH}" || exit 1
+            git add -A -- $(git --work-tree /dev/null apply --numstat "${PATCH}" | cut -f3) || exit 1
+            git -c user.name=extract -c user.email=extract@localhost commit -q -m "Apply: ${PATCH}" || exit 1
         done <<<"${PATCHES}"
     ) || return 1
 
-    "${JAVA}" -jar "${APKTOOL}" b "${TMP_DIR}" -o "${APK_PATH}"
+    "${JAVA}" -jar "${APKTOOL}" b "${TMP_DIR}" -o "${APK_PATH}" || return 1
     "${STRIPZIP}" "${APK_PATH}"
 }
 
@@ -312,7 +314,7 @@ function blob_fixup() {
             ;;
         system/priv-app/MiuiCamera/MiuiCamera.apk)
             [ "$2" = "" ] && return 0
-            apktool_patch "${2}" "miuicamera/patches"
+            apktool_patch "${2}" "miuicamera/patches" || { echo "Failed to patch MiuiCamera" >&2; exit 1; }
             ;;
         system_ext/etc/vintf/manifest/vendor.qti.qesdsys.service.xml)
             [ "$2" = "" ] && return 0
