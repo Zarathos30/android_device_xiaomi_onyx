@@ -2440,12 +2440,12 @@ vendor/lib64/vendor.xiaomi.hardware.mlipay-V1-ndk.so
 # Memory
 vendor/lib64/vendor.qti.memory.pasrmanager-V1-ndk.so
 
-# MiuiCamera - OS3.0.7.0.WOLCNXM
-product/priv-app/MiuiCamera/MiuiCamera.apk:system/priv-app/MiuiCamera/MiuiCamera.apk;OVERRIDES=Aperture|779bcf2cba75c95cc37a99f2ba6abc07d77cfdde|2666bc4b665549f8f4775cf32d3364eb14621bae
-system_ext/lib64/libcamera_algoup_jni.xiaomi.so:system/lib64/libcamera_algoup_jni.xiaomi.so|11072e0fcb467a4acd4bec6d811158523b56f13e|c067812ddfd875d5a94a69eaf534bc444a7e66a2
-system_ext/lib64/libcamera_mianode_jni.xiaomi.so:system/lib64/libcamera_mianode_jni.xiaomi.so|c145fe020a902dd2ca48687c96aac0b85d5c377c|49334c7b4f088e030367e59cfd19accbd3b1835a
-system_ext/lib64/libmicampostproc_client.so:system/lib64/libmicampostproc_client.so|d5e756e13b657e26fa073bb67b7443aa51a96802|06f5f8fcf16e32004cb97b55bb29e17ebf895078
-system_ext/lib64/vendor.xiaomi.hardware.campostproc@1.0.so:system/lib64/vendor.xiaomi.hardware.campostproc@1.0.so|7d25559269d882f989f84db260eb1b225d159c44
+# MiuiCamera - OS4.0.4.0.XOLCNXM
+product/priv-app/MiuiCamera/MiuiCamera.apk:system/priv-app/MiuiCamera/MiuiCamera.apk;OVERRIDES=Aperture|ef5d190d84bbbbff14df031214474bf92f3df644|6e6d817157338fc81981f4e799a9c962b98c3929
+system_ext/lib64/libcamera_algoup_jni.xiaomi.so:system/lib64/libcamera_algoup_jni.xiaomi.so|5e9dc8eb6cd38364d0771f36b69acc483182550f|c013361ab5682d7329e9b8c6ad6f44710c0c3298
+system_ext/lib64/libcamera_mianode_jni.xiaomi.so:system/lib64/libcamera_mianode_jni.xiaomi.so|0f7946b2d10ff7aa6693943a51a406804bb9c0c4|9e8dbbd70f59c0512365aeaaf79c57bf35b9675d
+system_ext/lib64/libmicampostproc_client.so:system/lib64/libmicampostproc_client.so|a3309b34505ea7eb72738efc409e11c88e95db1c|1c95b69e1e47ea2d5f78a111cac9f8ac75271e81
+system_ext/lib64/vendor.xiaomi.hardware.campostproc@1.0.so:system/lib64/vendor.xiaomi.hardware.campostproc@1.0.so|83eb86ef290fab40aaabb509819fb1b607699a80
 
 # NFC
 odm/etc/libnfc-nci.conf:vendor/etc/libnfc-nci.conf
