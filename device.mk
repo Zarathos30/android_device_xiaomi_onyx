@@ -100,6 +100,10 @@ PRODUCT_PACKAGES += \
 
 AUDIO_HAL_DIR := hardware/qcom-caf/sm8750/audio/primary-hal
 
+# The QTI volume listener sits idle on fast-track sessions, so libaudiohal must
+# hand out cleared AIDL effect buffers or stale heap audio reaches the speaker.
+$(call soong_config_set_bool,libaudiohal,zero_effect_buffers,true)
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/audio_effects_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_tuna/audio_effects_config.xml \
     $(LOCAL_PATH)/configs/audio/audio_module_config_primary.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/audio_module_config_primary.xml \
