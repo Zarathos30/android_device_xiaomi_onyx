@@ -240,7 +240,7 @@ PRODUCT_COPY_FILES += \
 
 # GMS
 ifeq ($(WITH_GMS),true)
-    $(call inherit-product-if-exists, vendor/gms/products/gms.mk)
+$(call inherit-product, vendor/google/gms/arm64/arm64-vendor.mk)
 endif
 
 # Graphics

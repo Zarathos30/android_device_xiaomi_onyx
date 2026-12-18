@@ -7,21 +7,18 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# uwuAOSP configuration
-UWU_DEVICE_TYPE := phone
-UWU_SUPPORTS_TELEPHONY := true
-UWU_MAINTAINER := Zarathos30
-UWU_BUILDTYPE := RELEASE
-TARGET_SCREEN_WIDTH := 1080
+# ArfoxOS configuration
+RELEASE_TYPE := RELEASE
+WITH_GMS := true
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
-# Inherit some common uwuAOSP stuff.
-$(call inherit-product, vendor/uwu/config/common.mk)
+# Inherit some common ArfoxOS stuff.
+$(call inherit-product, vendor/arfox/config/common_full_phone.mk)
 
 # Inherit from onyx device
 $(call inherit-product, device/xiaomi/onyx/device.mk)
 
-PRODUCT_NAME := uwu_onyx
+PRODUCT_NAME := lineage_onyx
 PRODUCT_DEVICE := onyx
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := REDMI
