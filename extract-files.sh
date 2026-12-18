@@ -302,11 +302,17 @@ function blob_fixup() {
         system/lib64/libcamera_algoup_jni.xiaomi.so)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --add-needed "libgui_shim_miuicamera.so" "${2}"
+            replace_needed "${2}" "libmedia_jni_utils.so" "libmedia_jni_utils-v36.so"
             sig_replace "${2}" "08 AD 40 F9" "08 A9 40 F9"
             ;;
         system/lib64/libcamera_mianode_jni.xiaomi.so)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --add-needed "libgui_shim_miuicamera.so" "${2}"
+            replace_needed "${2}" "libmedia_jni_utils.so" "libmedia_jni_utils-v36.so"
+            ;;
+        system/lib64/libmedia_jni_utils-v36.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --set-soname "libmedia_jni_utils-v36.so" "${2}"
             ;;
         system/lib64/libmicampostproc_client.so)
             [ "$2" = "" ] && return 0
