@@ -4,7 +4,7 @@ Date: Fri, 18 Dec 2026 06:35:13 +0100
 Subject: [PATCH 03/12] Load obfuscated resources sanely
 
 When a drawable's obfuscated asset path does not exist, fall back to
-ResourcesCompat.getDrawable() instead of crashing.
+Resources.getDrawable() instead of crashing.
 
 Change-Id: I997fbd6ad63a4fb770cebf93de080d23e818f8a5
 Signed-off-by: zenin1504 <me.zenin1504.dev@gmail.com>
@@ -13,7 +13,7 @@ Signed-off-by: zenin1504 <me.zenin1504.dev@gmail.com>
  1 file changed, 17 insertions(+), 1 deletion(-)
 
 diff --git a/smali_classes4/Sf/a.smali b/smali_classes4/Sf/a.smali
-index 58813ad8..6bf6efbf 100644
+index 58813ad8..5f698a58 100644
 --- a/smali_classes4/Sf/a.smali
 +++ b/smali_classes4/Sf/a.smali
 @@ -141,7 +141,7 @@
@@ -57,7 +57,7 @@ index 58813ad8..6bf6efbf 100644
 +
 +    const/4 p2, 0x0
 +
-+    invoke-static {p0, v5, p2}, Landroidx/core/content/res/ResourcesCompat;->getDrawable(Landroid/content/res/Resources;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;
++    invoke-virtual {p0, v5, p2}, Landroid/content/res/Resources;->getDrawable(ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;
 +
 +    move-result-object p0
 +
