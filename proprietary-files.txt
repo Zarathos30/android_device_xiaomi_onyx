@@ -2393,6 +2393,7 @@ vendor/lib64/libFlacSwDec.so
 vendor/lib64/libQcelp13SwCodec.so
 vendor/lib64/lib_decoder_aihc.so
 vendor/lib64/lib_encoder_aihc.so
+vendor/lib64/libcodec2_aidl.so:vendor/lib64/libcodec2_aidl_prebuilt.so;FIX_SONAME
 vendor/lib64/libcodec2_soft_ac4dec.so
 vendor/lib64/libcodec2_soft_aihc_dec.so
 vendor/lib64/libcodec2_soft_aihc_enc.so

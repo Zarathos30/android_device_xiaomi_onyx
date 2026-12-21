@@ -336,6 +336,13 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             replace_needed "${2}" "android.hardware.graphics.allocator-V1-ndk.so" "android.hardware.graphics.allocator-V2-ndk.so"
             ;;
+        vendor/bin/hw/android.hardware.media.c2-mi-service | \
+            vendor/bin/hw/vendor.dolby.media.c2-default-service-dax | \
+            vendor/bin/hw/vendor.qti.media.c2@1.0-service | \
+            vendor/bin/hw/vendor.qti.media.c2audio@1.0-service)
+            [ "$2" = "" ] && return 0
+            replace_needed "${2}" "libcodec2_aidl.so" "libcodec2_aidl_prebuilt.so"
+            ;;
         vendor/lib64/libswspatializeraidl_ext.so | \
             vendor/lib64/soundfx/libdlbvolaidl.so | \
             vendor/lib64/soundfx/libhwdapaidl.so | \
