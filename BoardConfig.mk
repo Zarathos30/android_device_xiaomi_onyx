@@ -97,8 +97,6 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
 BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 
-KERNEL_LTO := thin
-
 TARGET_KERNEL_ADDITIONAL_FLAGS := TARGET_PRODUCT=$(PRODUCT_DEVICE)
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8735
 TARGET_KERNEL_CONFIG := \
@@ -123,7 +121,7 @@ BOARD_BOOTCONFIG := \
     androidboot.vendor.qspa=true
 
 # Kernel modules
-first_stage_modules := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(TARGET_KERNEL_SOURCE)/modules.list.msm.sun $(DEVICE_PATH)/configs/modules/modules.list.first_stage))
+first_stage_modules := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(TARGET_KERNEL_SOURCE)/modules-lists/modules.list.msm.sun $(DEVICE_PATH)/configs/modules/modules.list.first_stage))
 second_stage_modules := $(strip $(shell cat $(DEVICE_PATH)/configs/modules/modules.list.second_stage))
 vendor_dlkm_modules := $(strip $(shell cat $(DEVICE_PATH)/configs/modules/modules.list.vendor_dlkm))
 
@@ -132,7 +130,7 @@ gki_modules := $(strip $(call bzl-modules,_COMMON_GKI _ARM64_GKI))
 kunit_modules := $(strip $(call bzl-modules,_KUNIT_FRAMEWORK _KUNIT_COMMON _KUNIT_CLK))
 
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(gki_modules)
-BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules.vendor_blocklist.msm.sun
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules-lists/modules.vendor_blocklist.msm.sun
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(second_stage_modules) $(vendor_dlkm_modules)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(first_stage_modules)
