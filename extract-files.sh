@@ -341,7 +341,8 @@ function blob_fixup() {
             vendor/bin/hw/vendor.qti.media.c2@1.0-service | \
             vendor/bin/hw/vendor.qti.media.c2audio@1.0-service)
             [ "$2" = "" ] && return 0
-            replace_needed "${2}" "libcodec2_aidl.so" "libcodec2_aidl_prebuilt.so"
+            sig_replace "${2}" "00 2a 80 52" "00 2c 80 52"
+            sig_replace "${2}" "00 22 80 52" "00 24 80 52"
             ;;
         vendor/etc/perf/targetresourceconfigs.xml)
             [ "$2" = "" ] && return 0
