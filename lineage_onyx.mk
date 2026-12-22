@@ -32,4 +32,3 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 # ArfoxOS configuration
 RELEASE_TYPE := RELEASE
-WITH_GMS := true
