@@ -68,6 +68,7 @@ PRODUCT_PACKAGES += \
     libfmpal \
     libhfp_pal \
     libhotword_intf \
+    libpalclient \
     libpaleventnotifier \
     libpalipcservice \
     libsndcardparser \
