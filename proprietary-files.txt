@@ -42,7 +42,6 @@ vendor/lib/rfsa/adsp/chre_qsh_shim.so
 vendor/lib/rfsa/adsp/libCalculator_skel.so
 vendor/lib/rfsa/adsp/libDspIOProxy_skel.so
 vendor/lib/rfsa/adsp/libQnnHtpV73.so
-vendor/lib/rfsa/adsp/libQnnHtpV73QemuDriver.so
 vendor/lib/rfsa/adsp/libQnnHtpV73Skel.so
 vendor/lib/rfsa/adsp/libQnnSaver.so
 vendor/lib/rfsa/adsp/libSnpeHtpV73Skel.so
@@ -56,7 +55,6 @@ vendor/lib/rfsa/adsp/libmi_vvc_lpf_skel.so
 vendor/lib/rfsa/adsp/libmialgo_basic_cdsp_skel.so
 vendor/lib/rfsa/adsp/libmialgo_rfs_cdsp_skel.so
 vendor/lib/rfsa/adsp/libmlawbpostproc_dsp_skel.so
-vendor/lib/rfsa/adsp/libtracker_6dof_skel_8450.so
 vendor/lib/rfsa/adsp/nearby.napp_header
 vendor/lib/rfsa/adsp/nearby.so
 
@@ -1502,7 +1500,6 @@ vendor/lib64/libIMTCppAlgos.so
 vendor/lib64/libITT.so
 vendor/lib64/libMiMotion.so
 vendor/lib64/libMiPhotoFilter.so
-vendor/lib64/libPlatformValidatorShared.so
 vendor/lib64/libSNPE.so
 vendor/lib64/libSNPESample.so
 vendor/lib64/libSnpeHta.so
@@ -2070,7 +2067,6 @@ vendor/lib64/rfs/dsp/libvpp_frc.so
 vendor/lib64/rfs/dsp/libvpp_gfrc_networks.so
 vendor/lib64/rfs/dsp/libvpp_svc_skel.so
 vendor/lib64/rfs/dsp/libvpp_vqa_networks.so
-vendor/lib64/rfs/dsp/libvpt_action_recognition.so
 vendor/lib64/rfs/dsp/libworker_pool.so
 
 # Diag
@@ -2456,31 +2452,20 @@ vendor/lib64/libsn220u_fw.so
 vendor/etc/public.libraries.txt
 
 # Neural networks
-vendor/etc/ASR_binary/Whisper/libQnnHtpV79Skel.so
 vendor/etc/ASR_binary/Whisper/speech_float.eai
-vendor/lib64/libQnnChrometraceProfilingReader.so
 vendor/lib64/libQnnCpu.so
 vendor/lib64/libQnnDsp.so
-vendor/lib64/libQnnDspNetRunExtensions.so
 vendor/lib64/libQnnGenAiTransformer.so
 vendor/lib64/libQnnGenAiTransformerCpuOpPkg.so
 vendor/lib64/libQnnGenAiTransformerModel.so
 vendor/lib64/libQnnGpu.so
-vendor/lib64/libQnnGpuNetRunExtensions.so
-vendor/lib64/libQnnGpuProfilingReader.so
 vendor/lib64/libQnnHta.so
-vendor/lib64/libQnnHtaNetRunExtensions.so
 vendor/lib64/libQnnHtp.so
-vendor/lib64/libQnnHtpNetRunExtensions.so
-vendor/lib64/libQnnHtpOptraceProfilingReader.so
 vendor/lib64/libQnnHtpPrepare.so
-vendor/lib64/libQnnHtpProfilingReader.so
 vendor/lib64/libQnnHtpV73CalculatorStub.so
 vendor/lib64/libQnnHtpV73Stub.so
 vendor/lib64/libQnnIr.so
-vendor/lib64/libQnnJsonProfilingReader.so
 vendor/lib64/libQnnLpai.so
-vendor/lib64/libQnnLpaiNetRunExtensions.so
 vendor/lib64/libQnnModelDlc.so
 vendor/lib64/libQnnSaver.so
 vendor/lib64/libQnnSystem.so
