@@ -17,6 +17,11 @@ sched_rt_period_us=`expr $sched_rt_period_ms \* 1000`
 echo $sched_rt_period_us > /proc/sys/kernel/sched_rt_period_us
 echo $sched_rt_runtime_us > /proc/sys/kernel/sched_rt_runtime_us
 
+# Prefer top-app and foreground tasks over background when CPUs are busy
+echo 5120 > /dev/cpuctl/top-app/cpu.shares
+echo 4196 > /dev/cpuctl/foreground/cpu.shares
+echo 512 > /dev/cpuctl/background/cpu.shares
+
 if [ -d /proc/sys/walt ]; then
 	# configure maximum frequency when CPUs are partially halted
 	echo 1190400 > /proc/sys/walt/sched_max_freq_partial_halt
