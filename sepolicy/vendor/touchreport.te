@@ -24,3 +24,7 @@ allow touchreport touchreport_exec:file entrypoint;
 allow touchreport uhid_device:chr_file rw_file_perms;
 allow touchreport vendor_data_touchreport_file:dir create_dir_perms;
 allow touchreport vendor_data_touchreport_file:file create_file_perms;
+
+recovery_only(`
+  allow touchreport rootfs:file { entrypoint rx_file_perms };
+')
