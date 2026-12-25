@@ -12,6 +12,9 @@ subsystem mi_display
 
 /dev/mi_display/*         0666   root       graphics
 
+# NTSYNC
+/dev/ntsync               0666   system     system
+
 # USB
 /sys/class/typec/port0		data_role	0660	system	system
 /sys/class/typec/port0		power_role	0660	system	system
