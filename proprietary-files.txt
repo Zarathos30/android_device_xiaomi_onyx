@@ -2277,27 +2277,36 @@ vendor/lib64/hw/libqtigatekeeper.so
 
 # Graphics
 vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.api35.apk
-vendor/lib64/egl/eglSubDriverAndroid.so
-vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so
-vendor/lib64/egl/libGLESv1_CM_adreno.so
-vendor/lib64/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib64/libGLESv2_adreno.so
-vendor/lib64/egl/libVkLayer_ADRENO_qprofiler.so
-vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.so
-vendor/lib64/egl/libq3dtools_esx.so
-vendor/lib64/hw/vulkan.adreno.so
-vendor/lib64/libCB.so
-vendor/lib64/libOpenCL.so
-vendor/lib64/libOpenCL_adreno.so
-vendor/lib64/libadreno_app_profiles.so
-vendor/lib64/libadreno_compiler_cl.so
-vendor/lib64/libadreno_utils.so
-vendor/lib64/libgsl.so
-vendor/lib64/libkcl.so
-vendor/lib64/libkernelmanager.so
-vendor/lib64/libllvm-glnext.so
-vendor/lib64/libllvm-qcom.so
-vendor/lib64/libllvm-qgl.so
 vendor/lib64/libopencl_loader.so
+
+# Graphics - V@0870.0
+vendor/firmware/gen80000_aqe.fw|67086ca01d09c11585d519964cb5fc2c8a00db02
+vendor/firmware/gen80000_sqe.fw|67dd77429c4b346ec2d76470351d9b16add9765f
+vendor/gpu/kbc/sequence_manifest.bin|14975edd52ee262a487c1f88c51fafd899bbf0d4
+vendor/gpu/kbc/unified_kbcs_32.bin|95c1435f531ee66336b7a04ac17625fd8f2daa74
+vendor/gpu/kbc/unified_kbcs_64.bin|f99486ce2fe0ae323c2282a719c3bb373384d062
+vendor/gpu/kbc/unified_ksqs.bin|467cc9f649e88c4e9979681b27f2ab0db2d1099e
+vendor/lib64/egl/eglSubDriverAndroid.so|b050370487d83dbf60355bfff2730ebee2ca69d8
+vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so|01810b90eaae6ad2fb36f34e2b4dad46910e4138
+vendor/lib64/egl/libGLESv1_CM_adreno.so|9f326083bfbad7a3cf191b64bde8ee5171fba27d
+vendor/lib64/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib64/libGLESv2_adreno.so|7628e482b0325233c357d8c6c31034b1cf3097cb
+vendor/lib64/egl/libVkLayer_ADRENO_qprofiler.so|08499c6009e43cc71c151ad585ea3ca9eb92aa86
+vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.so|97aa807f8210332487707948b80e2f659a84485a
+vendor/lib64/egl/libq3dtools_esx.so|b0b49531500829eb96d2ffe85c85f430aa3fdeeb
+vendor/lib64/hw/vulkan.adreno.so|a9bbb7446d9faae85c6f7338b4bffb890e40764f
+vendor/lib64/libCB.so|c22e28cdc524b9542f432d997de6395898262f8a
+vendor/lib64/libOpenCL.so|5011adc0e1ae8136f267924a2e2b9846256de7fd
+vendor/lib64/libOpenCL_adreno.so|4e1d026a46755fa23687ecb4ffc5bc93b4d5eb2a
+vendor/lib64/libadreno_app_profiles.so|e6b2d45ecc0fe231f78e7066da23fd4d17634503
+vendor/lib64/libadreno_compiler_cl.so|f56526011096cfdcf82742c4662a7b050b2fd043
+vendor/lib64/libadreno_utils.so|0e0c2b566f213cf9d5f2d45dd757e8df23863071
+vendor/lib64/libgsl.so|ec5da3422383b5e869d0af6ec0ed2b31cebd9e2c
+vendor/lib64/libkcl.so|9d84a18ae0448cd053b649b5e9b31e53662b4d65
+vendor/lib64/libkernelmanager.so|3055bc90174173710dd006ececd519aa76b47557
+vendor/lib64/libllvm-glnext.so|75339916f49478c30bf2f36ecd63eebb0299e052
+vendor/lib64/libllvm-qcom.so|20449c53ef1ac448179bd57e9663de70a025a68b
+vendor/lib64/libllvm-qgl.so|76c9542be647a7dce690b2e9f8fa4d38e2092dcd
+vendor/lib64/vendor.qti.hardware.hexlp-V2-ndk.so|a502baf168591fbee0adf157282579cf6dd0a737
 
 # Graphics firmware
 odm/firmware/gen80000_zap.mbn
@@ -2307,15 +2316,9 @@ vendor/firmware/gen70900_zap.mbn
 vendor/firmware/gen70e00_sqe.fw
 vendor/firmware/gen70e00_zap.mbn
 vendor/firmware/gen71700_gmu.bin
-vendor/firmware/gen80000_aqe.fw
 vendor/firmware/gen80000_gmu.bin
-vendor/firmware/gen80000_sqe.fw
 vendor/firmware/gen80600_gmu.bin
 vendor/firmware/gmu_gen70900.bin
-vendor/gpu/kbc/sequence_manifest.bin
-vendor/gpu/kbc/unified_kbcs_32.bin
-vendor/gpu/kbc/unified_kbcs_64.bin
-vendor/gpu/kbc/unified_ksqs.bin
 
 # Hexlp
 vendor/bin/hexlpservice
