@@ -889,4 +889,8 @@
     <!-- Default value for fp screen off unlock toggle, it only works for the devices that support
          fp screen off unlock-->
     <bool name="config_screen_off_udfps_default_on">true</bool>
+
+    <!-- Use GMS ML Kit QR scanner; Aperture is overridden by MiuiCamera. -->
+    <string name="config_defaultQrCodeComponent" translatable="false">com.google.android.gms/.mlkit.barcode.ui.PlatformBarcodeScanningActivityProxy</string>
+    <string name="config_defaultQrCodeComponentIntentAction" translatable="false">com.google.android.gms.mlkit_barcode_ui.SCAN_QR_CODE</string>
 </resources>
